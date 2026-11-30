@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 // [I SHOW] Importing one icon from lucide-react:
 // [YOUR TURN] Step 1: Add ExternalLink right next to Zap (separated by a comma)
-import { Zap } from 'lucide-react';
+import { Zap, ExternalLink } from 'lucide-react';
 
 function App() {
   useEffect(() => {
@@ -20,6 +20,7 @@ function App() {
         {/* [I SHOW] Icon + title side by side using Tailwind */}
         <div className="flex items-center gap-2">
           <Zap className="h-5 w-5 text-indigo-400" />
+          <ExternalLink className="h-5 w-5 text-indigo-400" />
           <h1 className="text-lg font-bold tracking-tight text-white">
             CodeFrame
           </h1>
@@ -44,6 +45,7 @@ function App() {
 
         {/* [YOUR TURN] Step 2: Add an <a> link right here to http://localhost:3000/dashboard */}
         {/* Hint: Use target="_blank" rel="noreferrer", put "Open Study Dashboard" + your ExternalLink icon inside! */}
+        <a href="http://localhost:3000/dashboard" target="_blank" rel="noreferrer" className='flex flex-row gap-1' >Open Study Dashboard <ExternalLink className='h-5 w-5 text-indigo-500 ' /> </a>
       </div>
     </div>
   );

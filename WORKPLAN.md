@@ -13,7 +13,7 @@
 ## 📊 Quick Progress Tracker
 
 - [x] **Task 1:** Shared data types (`packages/shared`) & `.gitignore`
-- [ ] **Task 2:** Extension setup + **Popup UI** + Popup Console logs (`apps/extension`)
+- [x] **Task 2:** Extension setup + **Popup UI** + Popup Console logs (`apps/extension`)
 - [ ] **Task 3:** YouTube **Sidebar UI** (Content Script + Shadow DOM) (`apps/extension`)
 - [ ] **Task 4:** Grab **just the video screenshot image** + preview & logs (`apps/extension`)
 - [ ] **Task 5:** Add **timestamp, video seek, ad-guard & notes** (`apps/extension`)
@@ -57,23 +57,23 @@
 
 ---
 
-## ⬜ Task 2: Extension Setup & Popup UI (`apps/extension` — Step 1: Popup)
+## ✅ Task 2: Extension Setup & Popup UI (`apps/extension` — Step 1: Popup)
 
 **What you'll learn:** How the **Popup** UI works, how Tailwind CSS styles a Chrome extension, how permissions work in `wxt.config.ts`, and how to watch logs in the **Popup Console**.
 
 ### Checklist
 - [x] Initialize WXT React + TypeScript starter inside `apps/extension` *(done by you!)*
-- [ ] Rename package in `apps/extension/package.json` from `"wxt-react-starter"` to `"extension"`, add `"check-types": "tsc --noEmit"`, and install `tailwindcss`, `postcss`, `autoprefixer`, `lucide-react`, and `@codeframe/shared`
-- [ ] Configure Tailwind (`tailwind.config.js`, `postcss.config.js`) and update `wxt.config.ts` with CodeFrame's name and permissions (`activeTab`, `storage`, `*://*.youtube.com/*`, `http://localhost:3000/*`)
-- [ ] Build CodeFrame's clean dark-mode **Popup UI** (`entrypoints/popup/App.tsx`):
-  - Shows extension title/status, a link to open `http://localhost:3000/dashboard`, and a quick **"Test Popup Log"** button that prints `console.log('[CodeFrame Popup] ...')`
-- [ ] Run `pnpm install` and `pnpm --filter extension build`
+- [x] Rename package in `apps/extension/package.json` from `"wxt-react-starter"` to `"extension"`, add `"check-types": "tsc --noEmit"`, and install `tailwindcss`, `postcss`, `autoprefixer`, `lucide-react`, and `@codeframe/shared`
+- [x] Configure Tailwind (`tailwind.config.js`, `postcss.config.js`) and update `wxt.config.ts` with CodeFrame's name, permissions (`activeTab`, `storage`, `*://*.youtube.com/*`, `http://localhost:3000/*`), and dev port `3002`
+- [x] Build CodeFrame's clean dark-mode **Popup UI** (`entrypoints/popup/App.tsx`):
+  - Shows extension title/status, a link to open `http://localhost:3000/dashboard`, and a quick **"Test Popup Log"** button that prints `console.log(...)`
+- [x] Run `pnpm install` and `pnpm --filter extension build`
 
 ### Try It Yourself & Verify
-- [ ] Run `pnpm --filter extension dev` and click the extension icon in Chrome
-- [ ] Right-click inside the popup $\rightarrow$ **Inspect** $\rightarrow$ **Console** tab
-- [ ] Click the button and watch `[CodeFrame Popup]` print live!
-- [ ] **STOP and wait for your approval before Task 3.**
+- [x] Run `pnpm --filter extension dev` and click the extension icon in Chrome
+- [x] Right-click inside the popup $\rightarrow$ **Inspect** $\rightarrow$ **Console** tab
+- [x] Click the button and watch your log print live!
+- [x] **Task 2 Complete!**
 
 ---
 
