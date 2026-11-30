@@ -9,9 +9,9 @@
 
 ## 📍 Current Bookmark (See [LOG.md](./LOG.md) for Live Round Details)
 
-- **Active Task:** Task 2 — Extension Setup & Popup UI (`apps/extension`)
-- **Current Round:** **Task 2, Round 2** (Icons & "Open Study Dashboard" button in `entrypoints/popup/App.tsx`)
-- **Last Completed:** Task 2, Round 1 (Tailwind/permissions setup + Popup Console logs)
+- **Active Task:** Task 3 — Floating Sidebar UI on YouTube (`apps/extension`)
+- **Current Round:** **Task 3, Round 1** (Shadow DOM sidebar shell + YouTube video detection)
+- **Last Completed:** Task 2 (Extension setup, Tailwind, Icons, Popup UI, Dashboard link & port `3002` fix)
 
 ---
 

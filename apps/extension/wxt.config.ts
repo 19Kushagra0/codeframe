@@ -11,4 +11,9 @@ export default defineConfig({
     permissions: ['activeTab', 'storage'],
     host_permissions: ['*://*.youtube.com/*', 'http://localhost:3000/*'],
   },
+  dev: {
+  server: {
+    port: 3002,
+  },
+},
 });

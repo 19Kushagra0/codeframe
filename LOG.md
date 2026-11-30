@@ -6,10 +6,10 @@
 
 ## 📍 Current Bookmark (Where We Are Right Now)
 
-- **Current Task:** Task 2 — Extension Setup & Popup UI (`apps/extension`)
-- **Current Round:** **Task 2 — Round 2** (Waiting on **Your Turn**: import `ExternalLink` + add the "Open Study Dashboard" link)
-- **Active File:** `apps/extension/entrypoints/popup/App.tsx`
-- **Status:** "I Show" done (`Zap` icon added). Waiting for you to do "You Do" and test in Chrome.
+- **Current Task:** Task 3 — Floating Sidebar UI on YouTube (`apps/extension`)
+- **Current Round:** **Task 3 — Round 1** (Waiting on **Your Turn**: log video title/URL, wire Capture click log & show `{video.videoTitle}` in `Sidebar.tsx`)
+- **Active File:** `apps/extension/entrypoints/youtube.content/Sidebar.tsx`
+- **Status:** "I Show" done (Shadow DOM sidebar shell mounted on YouTube). Waiting for you to do "You Do" and test on YouTube!
 
 ---
 
@@ -45,10 +45,18 @@
 
 ---
 
+### ✅ Task 2 — Round 2: Icons (`lucide-react`), Dashboard Link & Port Fix
+- [x] **I Show (AI):** Imported `Zap` from `lucide-react` and placed it next to the `CodeFrame` title
+- [x] **You Do (You):** Imported `ExternalLink`, added the **"Open Study Dashboard"** link (`target="_blank" rel="noreferrer"`), fixed the Tailwind `flex` & icon sizing (`h-5 w-5`), and fixed the WXT/Next.js port `3000` clash (`port: 3002` in `wxt.config.ts`)
+- [x] **We Test:** `pnpm --filter extension build` and `pnpm --filter extension check-types` both passed with zero errors, and `localhost:3000` works cleanly!
+- **💡 What you learned:** Named icon imports (`{ Zap, ExternalLink }`), why `flex` (not `display-flex`) and sizing icons vs. containers matter in Tailwind, why new tabs in popups need `target="_blank" rel="noreferrer"`, and how to fix port conflicts between two dev servers.
+
+---
+
 ## ⏳ Active Round (Up Next)
 
-### ⬜ Task 2 — Round 2: Adding Icons (`lucide-react`) & the "Open Study Dashboard" Button
-- [x] **I Show (AI):** Import one icon into `App.tsx`, place it next to the `CodeFrame` title, and explain how Tailwind sizes and colors it
-- [ ] **You Do (You):** Import a second icon using my line as a guide, and add an **"Open Study Dashboard"** button linking to `http://localhost:3000/dashboard`
-- [ ] **We Test:** Inspect the new icons in Chrome, click the dashboard button, and run `pnpm --filter extension build` to finish **Task 2**!
-- **💡 What you learned:** *(We will fill this in once Round 2 is ticked off!)*
+### ⬜ Task 3 — Round 1: Floating Sidebar UI on YouTube (Shadow DOM)
+- [x] **I Show (AI):** Replaced starter `content.ts` with `entrypoints/youtube.content/` using WXT's Shadow DOM (`createShadowRootUi`) and added the collapsible **CodeFrame ⚡** button + dark sidebar shell on YouTube `/watch` pages
+- [ ] **You Do (You):** Log `video.videoTitle` + `video.videoUrl`, add a `console.log` to `handleCaptureClick`, and display `{video.videoTitle}` inside `Sidebar.tsx`
+- [ ] **We Test:** Open a YouTube video, press `F12` $\rightarrow$ Console, toggle **CodeFrame ⚡**, click Capture, then click a second YouTube video and watch the sidebar & Console update live!
+- **💡 What you learned:** *(We will fill this in once Task 3 — Round 1 is ticked off!)*
