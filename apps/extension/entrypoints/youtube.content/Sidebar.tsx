@@ -8,6 +8,10 @@ interface ActiveVideo {
 }
 
 function getActiveYouTubeVideo(): ActiveVideo | null {
+
+
+  console.log("working");
+
   if (window.location.pathname !== '/watch') {
     return null;
   }
@@ -25,6 +29,8 @@ function getActiveYouTubeVideo(): ActiveVideo | null {
     .replace(/\s*-\s*YouTube$/, '')
     .trim();
 
+
+
   return {
     videoId,
     videoUrl: `https://www.youtube.com/watch?v=${videoId}`,
@@ -34,8 +40,9 @@ function getActiveYouTubeVideo(): ActiveVideo | null {
 
 export default function Sidebar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [video, setVideo] = useState<ActiveVideo | null>(() =>
-    getActiveYouTubeVideo(),
+  const [video, setVideo] = useState<ActiveVideo | null>(
+    () => { return getActiveYouTubeVideo() }
+
   );
 
   // Listen for YouTube video switches (YouTube changes videos without reloading the page!)
@@ -49,7 +56,9 @@ export default function Sidebar() {
       timeoutId = window.setTimeout(() => {
         setVideo(getActiveYouTubeVideo());
       }, 500);
+      console.log("timeoutId", timeoutId);
     };
+
 
     window.addEventListener('yt-navigate-finish', syncVideo);
     window.addEventListener('popstate', syncVideo);
