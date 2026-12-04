@@ -22,15 +22,16 @@
 - Use simple visual diagrams (`──►`) instead of dumping long lists of filenames or code tags.
 - Always state clearly what was added, changed, or removed so it's easy to track.
 
-### 2. Never Build Everything at Once (Tiny Building Blocks)
-- Don't dump a finished complex file all at once, and never ask you to write code with zero reference.
-- Break every feature into small steps that build on each other (for example: *first log a plain message $\rightarrow$ next log a variable $\rightarrow$ finally combine values and log the result*).
+### 2. Never Dump Big Files — One Tiny Piece at a Time
+- Never write a whole finished component/file at once (like putting 2 `useState`s, 2 `useEffect`s, and a whole UI together in one shot).
+- Break every file into **tiny 1-concept rounds** (even small pieces like `useState`, `useEffect`, or helper checks).
+- **Writing > Reading:** You learn by writing, not just reading—so even if it takes one small line at a time, we always split it so **you actually write code in every piece**.
 
 ### 3. The "I Show One $\rightarrow$ You Do One $\rightarrow$ We Test" Loop
-For every code feature in the project:
-1. **I Show One:** I write or show **one tiny working piece** (for example, importing one icon or adding one button/log) and explain how it works in plain words.
-2. **You Do One:** You write the **next small piece** yourself using my example right above yours as a reference.
-3. **We Test Live:** I give you the exact click + Console check in Chrome to see your code working. If anything fails or shows an error, I read your file, explain why, and help you fix it.
+For every small piece of a file:
+1. **I Show One:** I write **only one tiny example** (e.g. one `useState`, one URL check, or one listener) and explain how it works in plain words.
+2. **You Do One:** Using my example right above yours, **you write the next matching piece** yourself (and if it's a brand-new concept, I give you a small explained snippet first so you aren't guessing blind).
+3. **We Test Live:** I tell you how to test that tiny piece right away in Chrome / Console before we add the next piece. If anything breaks, I read your code and help fix it.
 
 ### 4. Track Every Round in `LOG.md`
 - Instead of writing 20 future rounds in advance, we **only add the current round** we are working on to **[LOG.md](./LOG.md)**.
