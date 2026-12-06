@@ -14,7 +14,7 @@
 
 - [x] **Task 1:** Shared data types (`packages/shared`) & `.gitignore`
 - [x] **Task 2:** Extension setup + **Popup UI** + Popup Console logs (`apps/extension`)
-- [ ] **Task 3:** YouTube **Sidebar UI** (Content Script + Shadow DOM) (`apps/extension`)
+- [x] **Task 3:** YouTube **Sidebar UI** (Content Script + Shadow DOM) (`apps/extension`)
 - [ ] **Task 4:** Grab **just the video screenshot image** + preview & logs (`apps/extension`)
 - [ ] **Task 5:** Add **timestamp, video seek, ad-guard & notes** (`apps/extension`)
 - [ ] **Task 6:** Build the **Next.js Backend API**, local JSON storage & placeholder AI (`apps/web`)
@@ -77,25 +77,24 @@
 
 ---
 
-## ⬜ Task 3: Floating Sidebar UI on YouTube (`apps/extension` — Step 2: Content UI)
+## ✅ Task 3: Floating Sidebar UI on YouTube (`apps/extension` — Step 2: Content UI)
 
 **What you'll learn:** How a **Content Script** injects a React sidebar onto YouTube inside a **Shadow DOM** (so YouTube's CSS can't mess up our styles) and detects YouTube video switches without a page reload (`yt-navigate-finish`).
 
 ### Checklist
-- [ ] Replace starter `entrypoints/content.ts` with `entrypoints/youtube.content/` (`style.css`, `Sidebar.tsx`, `index.tsx`)
-- [ ] Match `*://*.youtube.com/*` using WXT's `createShadowRootUi` (`cssInjectionMode: 'ui'`)
-- [ ] Build `Sidebar.tsx`:
+- [x] Replace starter `entrypoints/content.ts` with `entrypoints/youtube.content/` (`style.css`, `Sidebar.tsx`, `index.tsx`)
+- [x] Match `*://*.youtube.com/*` using WXT's `createShadowRootUi` (`cssInjectionMode: 'ui'`)
+- [x] Build `Sidebar.tsx`:
   - Only appear on `/watch?v=...` pages (hides cleanly on the YouTube homepage)
   - Floating toggle button (`CodeFrame ⚡`) + sleek collapsible dark-mode drawer (`fixed top-16 right-4 z-[9999] w-[380px]`)
   - Read canonical URL (`https://www.youtube.com/watch?v=${videoId}`) and video title (header DOM element with tab-title fallback)
   - Listen for `yt-navigate-finish` & `popstate` so clicking another video updates the sidebar automatically
-  - Log `[CodeFrame Content] Active video changed:` with `{ videoId, videoTitle, videoUrl }` and log when the **"Capture Current Frame"** button is clicked
+  - Log video info in `useEffect` and log when **"Capture Current Frame"** is clicked, and render `{video.videoTitle}` inside the sidebar
 
 ### Try It Yourself & Verify
-- [ ] Run `pnpm --filter extension build` (or watch it auto-reload in `dev`)
-- [ ] Open any YouTube video, press `F12` $\rightarrow$ **Console** tab
-- [ ] Watch `[CodeFrame Content]` log the video title and ID, click **CodeFrame ⚡** to open/close the sidebar, then click another YouTube video and watch the sidebar & Console log update live!
-- [ ] **STOP and wait for your approval before Task 4.**
+- [x] Run `pnpm --filter extension check-types` and `pnpm --filter extension build` (`0` errors!)
+- [x] Open YouTube, inspect `<codeframe-sidebar>` + `#shadow-root`, verify logs in `F12` Console, and confirm video ID & title show in the sidebar!
+- [x] **Task 3 Complete!**
 
 ---
 
@@ -104,7 +103,7 @@
 **What you'll learn:** How JavaScript grabs a single image out of YouTube's `<video>` player using an invisible HTML5 `<canvas>`, shrinks it so it's fast (~80–150 KB WebP), and displays that image right inside your sidebar.
 
 ### Checklist
-- [ ] Create `apps/extension/src/utils/captureFrame.ts` focused first on capturing the frame:
+- [ ] Create `apps/extension/utils/captureFrame.ts` focused first on capturing the frame:
   - Block cleanly if a YouTube ad is playing (`.ad-showing`)
   - Find the `<video>` element and pause it (`video.pause()`)
   - Resize down to max width `1280px` (preserving aspect ratio)
