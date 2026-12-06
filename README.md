@@ -9,9 +9,9 @@
 
 ## 📍 Current Bookmark (See [LOG.md](./LOG.md) for Live Round Details)
 
-- **Active Task:** Task 3 — Floating Sidebar UI on YouTube (`apps/extension`)
-- **Current Round:** **Task 3, Round 1** (Shadow DOM sidebar shell + YouTube video detection)
-- **Last Completed:** Task 2 (Extension setup, Tailwind, Icons, Popup UI, Dashboard link & port `3002` fix)
+- **Active Task:** Task 4 — Grab Just the Video Screenshot (`apps/extension`)
+- **Current Round:** **Task 4, Round 1** (Finding YouTube's `<video>`, blocking ads & pausing it)
+- **Last Completed:** Task 3 (Shadow DOM YouTube sidebar + video detection + title/ID display)
 
 ---
 

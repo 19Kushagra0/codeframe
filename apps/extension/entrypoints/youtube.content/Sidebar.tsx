@@ -6,7 +6,7 @@ interface ActiveVideo {
   videoUrl: string;
   videoTitle: string;
 }
-
+// capturing values of the active youtube video
 function getActiveYouTubeVideo(): ActiveVideo | null {
 
 
@@ -81,10 +81,13 @@ export default function Sidebar() {
 
   // Runs whenever you open a video or switch to a new video
   useEffect(() => {
+
+
     if (!video) return;
 
     // [I SHOW] Logging the active YouTube Video ID in the YouTube Tab Console:
-    console.log('[CodeFrame Content] Video ID:', video.videoId);
+    console.log('[CodeFrame Content] Video Totle:', video.videoTitle);
+    console.log('[CodeFrame Content] Video URL:', video.videoUrl);
 
     // [YOUR TURN] Step 1: Log video.videoTitle and video.videoUrl right below!
     // Hint: console.log('[CodeFrame Content] Video info:', video.videoTitle, video.videoUrl);
@@ -98,6 +101,9 @@ export default function Sidebar() {
   const handleCaptureClick = () => {
     // [YOUR TURN] Step 2: Write a console.log here when "Capture Current Frame" is clicked!
     // Hint: console.log('[CodeFrame Content] Capture clicked on:', video.videoTitle);
+
+
+    console.log('[CodeFrame Content] Video Title:', video.videoTitle);
   };
 
   return (
@@ -141,6 +147,7 @@ export default function Sidebar() {
 
             {/* [YOUR TURN] Step 3: Show the YouTube video title right here using {video.videoTitle} */}
             {/* Hint: <p className="line-clamp-2 text-[13px] font-medium text-zinc-200">{video.videoTitle}</p> */}
+            <p className="line-clamp-2 text-[13px] font-medium text-zinc-200">{video.videoTitle}</p>
           </div>
 
           {/* Body / Capture Action */}

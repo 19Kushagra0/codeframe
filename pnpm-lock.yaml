@@ -5039,10 +5039,6 @@ snapshots:
     dependencies:
       react: 19.2.8
 
-  lucide-react@0.460.0(react@19.2.8):
-    dependencies:
-      react: 19.2.8
-
   magic-string@1.4.5:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0

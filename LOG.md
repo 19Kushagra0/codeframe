@@ -6,10 +6,10 @@
 
 ## 📍 Current Bookmark (Where We Are Right Now)
 
-- **Current Task:** Task 3 — Floating Sidebar UI on YouTube (`apps/extension`)
-- **Current Round:** **Task 3 — Round 1** (Waiting on **Your Turn**: log video title/URL, wire Capture click log & show `{video.videoTitle}` in `Sidebar.tsx`)
-- **Active File:** `apps/extension/entrypoints/youtube.content/Sidebar.tsx`
-- **Status:** "I Show" done (Shadow DOM sidebar shell mounted on YouTube). Waiting for you to do "You Do" and test on YouTube!
+- **Current Task:** Task 4 — Grab Just the Video Screenshot (`apps/extension`)
+- **Current Round:** **Task 4 — Round 1** (Waiting on **Your Turn**: check video ready, pause it & call `captureYouTubeFrame()` in `Sidebar.tsx`)
+- **Active Files:** `apps/extension/utils/captureFrame.ts` & `apps/extension/entrypoints/youtube.content/Sidebar.tsx`
+- **Status:** "I Show" done (`captureFrame.ts` created with ad-check + `<video>` finder). Waiting for you to do "You Do" and test on YouTube!
 
 ---
 
@@ -53,10 +53,18 @@
 
 ---
 
-## ⏳ Active Round (Up Next)
+### ✅ Task 3 — Round 1: Floating Sidebar UI on YouTube (Shadow DOM)
+- [x] **I Show (AI):** Replaced starter `content.ts` with `entrypoints/youtube.content/` using WXT's Shadow DOM (`createShadowRootUi`) + `cssInjectionMode: 'ui'`, and explained `index.tsx`, `style.css`, and `Sidebar.tsx` line by line
+- [x] **You Do (You):** Added video URL & title logs inside `useEffect` and `handleCaptureClick`, fixed `{video.videoId}`, and rendered `<p>{video.videoTitle}</p>` inside the sidebar
+- [x] **We Test:** Verified `<codeframe-sidebar>` + `#shadow-root (open)` on YouTube, and confirmed `pnpm --filter extension check-types` and `pnpm --filter extension build` both exited `0`!
+- **💡 What you learned:** How Shadow DOM + `cssInjectionMode: 'ui'` stop CSS leaks both ways, what `ctx` and `onMount`/`onRemove` do, how `window.location` vs. `document.querySelector` read YouTube, why `useState(() => ...)` avoids wasted re-runs, and how `useEffect` + `MutationObserver` detect YouTube video switches without a page reload.
 
-### ⬜ Task 3 — Round 1: Floating Sidebar UI on YouTube (Shadow DOM)
-- [x] **I Show (AI):** Replaced starter `content.ts` with `entrypoints/youtube.content/` using WXT's Shadow DOM (`createShadowRootUi`) and added the collapsible **CodeFrame ⚡** button + dark sidebar shell on YouTube `/watch` pages
-- [ ] **You Do (You):** Log `video.videoTitle` + `video.videoUrl`, add a `console.log` to `handleCaptureClick`, and display `{video.videoTitle}` inside `Sidebar.tsx`
-- [ ] **We Test:** Open a YouTube video, press `F12` $\rightarrow$ Console, toggle **CodeFrame ⚡**, click Capture, then click a second YouTube video and watch the sidebar & Console update live!
-- **💡 What you learned:** *(We will fill this in once Task 3 — Round 1 is ticked off!)*
+---
+
+## ⏳ Active Round (Up Next — One Tiny Piece at a Time!)
+
+### ⬜ Task 4 — Round 1: Find YouTube's `<video>`, Skip Ads & Pause It
+- [x] **I Show (AI):** Created `apps/extension/utils/captureFrame.ts` with just the YouTube ad check (`.ad-showing`) and finding the `<video>` element
+- [ ] **You Do (You):** Check if the video stream has loaded (`video.videoWidth === 0`), pause it (`video.pause()`), log its width/height, and call this helper from `handleCaptureClick` in `Sidebar.tsx`
+- [ ] **We Test:** Click **"Capture Current Frame"** on YouTube and confirm the video pauses and prints its resolution in the `F12` Console!
+- **💡 What you learned:** *(We will fill this in once Task 4 — Round 1 is ticked off!)*
