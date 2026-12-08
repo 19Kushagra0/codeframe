@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Camera, X, Zap } from 'lucide-react';
+// [I SHOW] Grab our helper from apps/extension/utils/captureFrame.ts (`@/` = apps/extension/)
+import { captureYouTubeFrame } from '@/utils/captureFrame';
 
 interface ActiveVideo {
   videoId: string;
@@ -99,11 +101,13 @@ export default function Sidebar() {
   }
 
   const handleCaptureClick = () => {
-    // [YOUR TURN] Step 2: Write a console.log here when "Capture Current Frame" is clicked!
-    // Hint: console.log('[CodeFrame Content] Capture clicked on:', video.videoTitle);
-
-
     console.log('[CodeFrame Content] Video Title:', video.videoTitle);
+
+    // [YOUR TURN] Call captureYouTubeFrame(), save it into `const result`,
+    // and console.log('[CodeFrame Sidebar] Capture result:', result);
+
+    const result = captureYouTubeFrame();
+    console.log('[CodeFrame Sidebar] Capture result:', result);
   };
 
   return (

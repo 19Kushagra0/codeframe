@@ -10,8 +10,8 @@
 ## 📍 Current Bookmark (See [LOG.md](./LOG.md) for Live Round Details)
 
 - **Active Task:** Task 4 — Grab Just the Video Screenshot (`apps/extension`)
-- **Current Round:** **Task 4, Round 1** (Finding YouTube's `<video>`, blocking ads & pausing it)
-- **Last Completed:** Task 3 (Shadow DOM YouTube sidebar + video detection + title/ID display)
+- **Current Round:** **Task 4, Round 2** (Drawing the paused video onto `<canvas>` and exporting WebP)
+- **Last Completed:** Task 4, Round 1 (Ad check `.ad-showing`, `<video>` finder, pause & real resolution `854 × 480`)
 
 ---
 
@@ -43,6 +43,10 @@ Whenever you pause to ask a question (*"Wait, what does that line do?"* or *"Why
 1. We save our exact stopping point in **`📍 Current Bookmark`** inside **[LOG.md](./LOG.md)** (and note it in chat).
 2. We explore and answer your question completely.
 3. When you're ready to continue, I read `LOG.md` and your current code/logs so we pick up from the exact line where we left off.
+
+### 6. Reader-Friendly Code First (+ Optional Shortcut Comment)
+- **Clarity beats cleverness:** Default to the **plain, reader-friendly version** (clear `if / else` blocks, descriptive names) *unless* a shorter version has a real performance, precision, or bug-prevention edge.
+- **Show the compact ("shortcut") version in a comment:** When we write the reader-friendly version, leave a short comment nearby (`// Compact shortcut: ...`) showing the terse/unfriendly equivalent too — so you recognize both styles in real codebases without getting tripped up while learning!
 
 ---
 

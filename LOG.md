@@ -7,9 +7,9 @@
 ## 📍 Current Bookmark (Where We Are Right Now)
 
 - **Current Task:** Task 4 — Grab Just the Video Screenshot (`apps/extension`)
-- **Current Round:** **Task 4 — Round 1** (Waiting on **Your Turn**: check video ready, pause it & call `captureYouTubeFrame()` in `Sidebar.tsx`)
-- **Active Files:** `apps/extension/utils/captureFrame.ts` & `apps/extension/entrypoints/youtube.content/Sidebar.tsx`
-- **Status:** "I Show" done (`captureFrame.ts` created with ad-check + `<video>` finder). Waiting for you to do "You Do" and test on YouTube!
+- **Current Round:** **Task 4 — Round 2** (Waiting on **Your Turn**: draw the paused video frame onto the `<canvas>`, convert to WebP, and log the image size in KB!)
+- **Active Files:** `apps/extension/utils/captureFrame.ts`
+- **Status:** Round 1 passed live on YouTube (ad guard + video pause `854 x 480`)! "I Show" for Round 2 is ready in `captureFrame.ts`.
 
 ---
 
@@ -61,10 +61,18 @@
 
 ---
 
+### ✅ Task 4 — Round 1: Find YouTube's `<video>`, Skip Ads & Pause It
+- [x] **I Show (AI):** Created `apps/extension/utils/captureFrame.ts` with just the YouTube ad check (`.ad-showing`) and finding the `<video>` element
+- [x] **You Do (You):** Checked if the video stream loaded (`!video || video.videoWidth === 0`), paused it (`video.pause()`), logged its width/height, and called `captureYouTubeFrame()` from `handleCaptureClick` in `Sidebar.tsx`
+- [x] **We Test:** Tested BOTH live on YouTube! Caught a real ad (`{ok: false, error: 'Please wait for the YouTube ad to finish before capturing.'}`) and paused the real video (`Paused video: 854 480` → `{ok: true, width: 854, height: 480}`)!
+- **💡 What you learned:** How `document.querySelector(...)` matches tags vs. `.class` names, why `<HTMLVideoElement>` hints are needed when a `.class` is attached to `'video'`, why `'video.html5-main-video' || 'video'` has a specific Plan A + backup Plan B, and how `videoWidth`/`videoHeight` give the real video stream resolution instead of the CSS box size on screen.
+
+---
+
 ## ⏳ Active Round (Up Next — One Tiny Piece at a Time!)
 
-### ⬜ Task 4 — Round 1: Find YouTube's `<video>`, Skip Ads & Pause It
-- [x] **I Show (AI):** Created `apps/extension/utils/captureFrame.ts` with just the YouTube ad check (`.ad-showing`) and finding the `<video>` element
-- [ ] **You Do (You):** Check if the video stream has loaded (`video.videoWidth === 0`), pause it (`video.pause()`), log its width/height, and call this helper from `handleCaptureClick` in `Sidebar.tsx`
-- [ ] **We Test:** Click **"Capture Current Frame"** on YouTube and confirm the video pauses and prints its resolution in the `F12` Console!
-- **💡 What you learned:** *(We will fill this in once Task 4 — Round 1 is ticked off!)*
+### ⬜ Task 4 — Round 2: Snap the Paused Frame onto an Invisible `<canvas>`
+- [x] **I Show (AI):** Updated `CaptureResult` in `captureFrame.ts`, added max-1280px aspect-ratio scaling, created an offscreen `<canvas>`, and grabbed its `2d` drawing context (`ctx`)
+- [ ] **You Do (You):** Inside a `try / catch` block, draw the video onto the canvas (`ctx.drawImage`), export it as WebP (`canvas.toDataURL('image/webp', 0.85)`), log the size in KB, and return `frameBase64` + `timestamp`
+- [ ] **We Test:** Build, click **"Capture Current Frame"** on YouTube, and verify the Console prints `Captured frame: ... KB` and `{ ok: true, ..., frameBase64: "data:image/webp;base64,..." }`!
+- **💡 What you learned:** *(We will fill this in once Task 4 — Round 2 is ticked off!)*
