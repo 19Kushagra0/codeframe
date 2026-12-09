@@ -10,7 +10,7 @@
 ## 📍 Current Bookmark (See [LOG.md](./LOG.md) for Live Round Details)
 
 - **Active Task:** Task 4 — Grab Just the Video Screenshot (`apps/extension`)
-- **Current Round:** **Task 4, Round 2** (Drawing the paused video onto `<canvas>` and exporting WebP)
+- **Current Round:** **Task 4, Round 3** (Showing the captured WebP preview & error state inside `Sidebar.tsx`)
 - **Last Completed:** Task 4, Round 1 (Ad check `.ad-showing`, `<video>` finder, pause & real resolution `854 × 480`)
 
 ---
@@ -47,6 +47,10 @@ Whenever you pause to ask a question (*"Wait, what does that line do?"* or *"Why
 ### 6. Reader-Friendly Code First (+ Optional Shortcut Comment)
 - **Clarity beats cleverness:** Default to the **plain, reader-friendly version** (clear `if / else` blocks, descriptive names) *unless* a shorter version has a real performance, precision, or bug-prevention edge.
 - **Show the compact ("shortcut") version in a comment:** When we write the reader-friendly version, leave a short comment nearby (`// Compact shortcut: ...`) showing the terse/unfriendly equivalent too — so you recognize both styles in real codebases without getting tripped up while learning!
+
+### 7. Keep Step Labels Only on Your Active Task
+- **Helpful comments stay; step labels leave:** Only keep `[YOUR TURN]` (or step labels) on the **exact single task you are currently doing right now**.
+- Once any step/round is finished, strip `[YOUR TURN]`, `[I SHOW]`, `Step`, and `Round` tags from finished code and replace them with clean, normal comments explaining *what* the code does—so finished files stay clear and never look unfinished!
 
 ---
 

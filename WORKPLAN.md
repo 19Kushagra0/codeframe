@@ -103,15 +103,15 @@
 **What you'll learn:** How JavaScript grabs a single image out of YouTube's `<video>` player using an invisible HTML5 `<canvas>`, shrinks it so it's fast (~80–150 KB WebP), and displays that image right inside your sidebar.
 
 ### Checklist
-- [ ] Create `apps/extension/utils/captureFrame.ts` focused first on capturing the frame:
+- [x] Create `apps/extension/utils/captureFrame.ts` focused first on capturing the frame:
   - Block cleanly if a YouTube ad is playing (`.ad-showing`)
   - Find the `<video>` element and pause it (`video.pause()`)
   - Resize down to max width `1280px` (preserving aspect ratio)
   - Draw to an offscreen `<canvas>` inside `try/catch` and export `canvas.toDataURL('image/webp', 0.85)`
   - Log `[CodeFrame Capture] Frame captured:` with `{ width, height, sizeKB, preview: frameBase64.slice(0, 45) }`
 - [ ] Update `Sidebar.tsx`:
-  - Wire **"Capture Current Frame"** to `captureYouTubeFrame()`
-  - Display the captured screenshot preview image (and clear/retake button) right in the sidebar
+  - [x] Wire **"Capture Current Frame"** to `captureYouTubeFrame()`
+  - [ ] Display the captured screenshot preview image (and clear/retake button) right in the sidebar
 
 ### Try It Yourself & Verify
 - [ ] Open a YouTube coding video and press `F12` $\rightarrow$ **Console**

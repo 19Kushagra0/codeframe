@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Camera, X, Zap } from 'lucide-react';
-// [I SHOW] Grab our helper from apps/extension/utils/captureFrame.ts (`@/` = apps/extension/)
+// Helper that pauses YouTube and grabs a WebP frame (`@/` = apps/extension/)
 import { captureYouTubeFrame } from '@/utils/captureFrame';
 
 interface ActiveVideo {
@@ -46,6 +46,9 @@ export default function Sidebar() {
     () => { return getActiveYouTubeVideo() }
 
   );
+  // Store the latest captured WebP screenshot or a polite error message
+  const [capturedFrame, setCapturedFrame] = useState<string | null>(null);
+  const [captureError, setCaptureError] = useState<string | null>(null);
 
   // Listen for YouTube video switches (YouTube changes videos without reloading the page!)
   useEffect(() => {
@@ -53,6 +56,8 @@ export default function Sidebar() {
 
     const syncVideo = () => {
       setVideo(getActiveYouTubeVideo());
+      setCapturedFrame(null);
+      setCaptureError(null);
       // YouTube sometimes updates the title a moment after navigation finishes
       window.clearTimeout(timeoutId);
       timeoutId = window.setTimeout(() => {
@@ -87,12 +92,9 @@ export default function Sidebar() {
 
     if (!video) return;
 
-    // [I SHOW] Logging the active YouTube Video ID in the YouTube Tab Console:
+    // Log active YouTube video info in the tab Console
     console.log('[CodeFrame Content] Video Totle:', video.videoTitle);
     console.log('[CodeFrame Content] Video URL:', video.videoUrl);
-
-    // [YOUR TURN] Step 1: Log video.videoTitle and video.videoUrl right below!
-    // Hint: console.log('[CodeFrame Content] Video info:', video.videoTitle, video.videoUrl);
   }, [video?.videoId, video?.videoTitle, video?.videoUrl]);
 
   // Hide completely when not watching a video (e.g. YouTube homepage)
@@ -103,11 +105,17 @@ export default function Sidebar() {
   const handleCaptureClick = () => {
     console.log('[CodeFrame Content] Video Title:', video.videoTitle);
 
-    // [YOUR TURN] Call captureYouTubeFrame(), save it into `const result`,
-    // and console.log('[CodeFrame Sidebar] Capture result:', result);
-
+    // Capture the paused YouTube video frame
     const result = captureYouTubeFrame();
     console.log('[CodeFrame Sidebar] Capture result:', result);
+
+    // Save the screenshot on success, or show the error message if blocked
+    if (result.ok) {
+      setCaptureError(null);
+      setCapturedFrame(result.frameBase64);
+    } else {
+      setCaptureError(result.error);
+    }
   };
 
   return (
@@ -149,8 +157,7 @@ export default function Sidebar() {
               </span>
             </div>
 
-            {/* [YOUR TURN] Step 3: Show the YouTube video title right here using {video.videoTitle} */}
-            {/* Hint: <p className="line-clamp-2 text-[13px] font-medium text-zinc-200">{video.videoTitle}</p> */}
+            {/* Show the active YouTube video title */}
             <p className="line-clamp-2 text-[13px] font-medium text-zinc-200">{video.videoTitle}</p>
           </div>
 
@@ -165,9 +172,21 @@ export default function Sidebar() {
               <span>Capture Current Frame</span>
             </button>
 
-            <p className="text-center text-[12px] text-zinc-500">
-              Frame capture comes next in Task 4!
-            </p>
+            {/* Show friendly error banner when capture fails (e.g. YouTube ad) */}
+            {captureError && (
+              <p className="rounded-[8px] border border-red-500/40 bg-red-500/10 px-[12px] py-[8px] text-[12px] text-red-300">
+                {captureError}
+              </p>
+            )}
+
+            {/* [YOUR TURN] When capturedFrame exists ({capturedFrame && (...)}), show:
+                1. The preview <img src={capturedFrame} alt="Captured YouTube frame" className="w-full rounded-[10px] border border-zinc-800 object-cover" />
+                2. A "Clear preview" button with onClick={() => setCapturedFrame(null)}! */}
+            {!capturedFrame && !captureError && (
+              <p className="text-center text-[12px] text-zinc-500">
+                Pause near code and click Capture to preview the frame.
+              </p>
+            )}
           </div>
         </div>
       )}
