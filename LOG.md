@@ -7,9 +7,9 @@
 ## 📍 Current Bookmark (Where We Are Right Now)
 
 - **Current Task:** Task 4 — Grab Just the Video Screenshot (`apps/extension`)
-- **Current Round:** **Task 4 — Round 2** (Waiting on **Your Turn**: draw the paused video frame onto the `<canvas>`, convert to WebP, and log the image size in KB!)
-- **Active Files:** `apps/extension/utils/captureFrame.ts`
-- **Status:** Round 1 passed live on YouTube (ad guard + video pause `854 x 480`)! "I Show" for Round 2 is ready in `captureFrame.ts`.
+- **Current Round:** **Task 4 — Round 3** (Waiting on **Your Turn**: render the `<img src={capturedFrame} />` preview + Clear button inside `Sidebar.tsx`)
+- **Active Files:** `apps/extension/entrypoints/youtube.content/Sidebar.tsx`
+- **Status:** Round 2 passed live on YouTube (`854 x 480`, `30 KB`, `timestamp: 43`)! "I Show" for Round 3 is ready in `Sidebar.tsx`.
 
 ---
 
@@ -69,10 +69,18 @@
 
 ---
 
+### ✅ Task 4 — Round 2: Snap the Paused Frame onto an Invisible `<canvas>`
+- [x] **I Show (AI):** Updated `CaptureResult` in `captureFrame.ts`, added reader-friendly `if / else` width cap (`1280px` with single-division proportional height + `// Compact shortcut:`), created offscreen `<canvas>`, and grabbed `ctx` (`getContext('2d')`)
+- [x] **You Do (You):** Inside `try / catch`, stamped the video (`ctx.drawImage`), exported WebP (`canvas.toDataURL('image/webp', 0.85)`), logged KB size, and returned `timestamp` (`Math.floor`) + `frameBase64`
+- [x] **We Test:** Built and clicked **"Capture Current Frame"** on YouTube — logged `Captured frame: 854 x 480 30 KB`, `timestamp: 43`, and `{ ok: true, frameBase64: "data:image/webp;base64,..." }`!
+- **💡 What you learned:** Why `<canvas>` is the drawing pad and `ctx` is the paintbrush (not the image itself), why `canvas.width` & `canvas.height` scale proportionally (`(height * maxWidth) / width`), `Math.round` vs. `Math.floor`, why `try / catch` catches explosions that `if / else` misses, and what Base64 WebP image strings look like.
+
+---
+
 ## ⏳ Active Round (Up Next — One Tiny Piece at a Time!)
 
-### ⬜ Task 4 — Round 2: Snap the Paused Frame onto an Invisible `<canvas>`
-- [x] **I Show (AI):** Updated `CaptureResult` in `captureFrame.ts`, added max-1280px aspect-ratio scaling, created an offscreen `<canvas>`, and grabbed its `2d` drawing context (`ctx`)
-- [ ] **You Do (You):** Inside a `try / catch` block, draw the video onto the canvas (`ctx.drawImage`), export it as WebP (`canvas.toDataURL('image/webp', 0.85)`), log the size in KB, and return `frameBase64` + `timestamp`
-- [ ] **We Test:** Build, click **"Capture Current Frame"** on YouTube, and verify the Console prints `Captured frame: ... KB` and `{ ok: true, ..., frameBase64: "data:image/webp;base64,..." }`!
-- **💡 What you learned:** *(We will fill this in once Task 4 — Round 2 is ticked off!)*
+### ⬜ Task 4 — Round 3: Show the Captured Screenshot Preview in `Sidebar.tsx`
+- [x] **I Show (AI):** Added `capturedFrame` and `captureError` state in `Sidebar.tsx`, handled `if (result.ok) ... else ...` in `handleCaptureClick`, cleared state on video switch, and rendered the error banner
+- [ ] **You Do (You):** Inside `{capturedFrame && (...)}`, display the `<img src={capturedFrame} ... />` preview and add a **"Clear preview"** button (`onClick={() => setCapturedFrame(null)}`)
+- [ ] **We Test:** Build, click **"Capture Current Frame"** on YouTube, see the paused frame appear inside the sidebar, test **"Clear preview"**, and confirm `pnpm --filter extension build` passes!
+- **💡 What you learned:** *(We will fill this in once Task 4 — Round 3 is ticked off!)*

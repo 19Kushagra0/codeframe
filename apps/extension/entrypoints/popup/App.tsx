@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
-// [I SHOW] Importing one icon from lucide-react:
-// [YOUR TURN] Step 1: Add ExternalLink right next to Zap (separated by a comma)
+// Icons from lucide-react
 import { Zap, ExternalLink } from 'lucide-react';
 
 function App() {
@@ -17,7 +16,7 @@ function App() {
   return (
     <div className="w-80 bg-zinc-950 p-4 text-zinc-100">
       <div className="mb-3 flex items-center justify-between">
-        {/* [I SHOW] Icon + title side by side using Tailwind */}
+        {/* Brand icon and title */}
         <div className="flex items-center gap-2">
           <Zap className="h-5 w-5 text-indigo-400" />
           <ExternalLink className="h-5 w-5 text-indigo-400" />
@@ -43,8 +42,7 @@ function App() {
           Test Popup Log
         </button>
 
-        {/* [YOUR TURN] Step 2: Add an <a> link right here to http://localhost:3000/dashboard */}
-        {/* Hint: Use target="_blank" rel="noreferrer", put "Open Study Dashboard" + your ExternalLink icon inside! */}
+        {/* Link to open the Next.js Study Dashboard in a new tab */}
         <a href="http://localhost:3000/dashboard" target="_blank" rel="noreferrer" className='flex flex-row gap-1' >Open Study Dashboard <ExternalLink className='h-5 w-5 text-indigo-500 ' /> </a>
       </div>
     </div>
