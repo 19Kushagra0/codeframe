@@ -6,16 +6,17 @@
 
 ## 📍 Current Bookmark (Where We Are Right Now)
 
-- **Current Task:** Task 4 — Grab Just the Video Screenshot (`apps/extension`)
-- **Current Round:** **Task 4 — Round 3** (Waiting on **Your Turn**: render the `<img src={capturedFrame} />` preview + Clear button inside `Sidebar.tsx`)
-- **Active Files:** `apps/extension/entrypoints/youtube.content/Sidebar.tsx`
-- **Status:** Round 2 passed live on YouTube (`854 x 480`, `30 KB`, `timestamp: 43`)! "I Show" for Round 3 is ready in `Sidebar.tsx`.
+- **Current Task:** Task 5 — Timestamps, Video Seek & Notes (`apps/extension`)
+- **Current Round:** **Task 5 — Round 1** (Waiting on **Your Turn**: write `seekYouTubeVideo(seconds)` in `captureFrame.ts`)
+- **Active Files:** `apps/extension/utils/captureFrame.ts`
+- **Status:** "I Show" done (`findYouTubeVideo()` + `formatTimestamp()` added in `captureFrame.ts`). Ready for you to write `seekYouTubeVideo()`!
 
 ---
 
 ## ✅ Completed Rounds
 
 ### ✅ Task 1 — Round 1: Monorepo & Shared Data Types (`packages/shared`)
+
 - [x] Explored Turborepo (`create-turbo`) and ran `pnpm dev` to see how a monorepo runs multiple apps
 - [x] Updated `.gitignore` to ignore extension builds (`.wxt`, `.output`) and local data (`.data`)
 - [x] Created `packages/shared` (`@codeframe/shared`) with our 4 shared TypeScript interfaces (`ExtractCodeRequest`, `SnippetDTO`, `ExtractCodeResponse`, `GetSnippetsResponse`)
@@ -26,6 +27,7 @@
 ---
 
 ### ✅ Task 2 — Round 0: Exploring WXT & the 3 Extension Consoles (`apps/extension`)
+
 - [x] Created the WXT React + TypeScript starter inside `apps/extension`
 - [x] Fixed the nested hidden `.git` folder issue so GitHub Desktop tracks `apps/extension` files normally
 - [x] Ran the starter extension in Chrome and located the Background Service Worker Console
@@ -37,6 +39,7 @@
 ---
 
 ### ✅ Task 2 — Round 1: Extension Toolkit Setup & First Popup Console Logs
+
 - [x] **Setup (AI):** Renamed package to `"extension"`, installed Tailwind CSS + icons (`lucide-react`) + `@codeframe/shared`, and added YouTube & `localhost:3000` permissions in `wxt.config.ts`
 - [x] **I Show (AI):** Added the first `console.log` inside `entrypoints/popup/App.tsx` that prints when the popup opens
 - [x] **You Do (You):** Created `const appName = "CodeFrame"` inside `App.tsx` and logged it inside `handleTestClick`
@@ -46,6 +49,7 @@
 ---
 
 ### ✅ Task 2 — Round 2: Icons (`lucide-react`), Dashboard Link & Port Fix
+
 - [x] **I Show (AI):** Imported `Zap` from `lucide-react` and placed it next to the `CodeFrame` title
 - [x] **You Do (You):** Imported `ExternalLink`, added the **"Open Study Dashboard"** link (`target="_blank" rel="noreferrer"`), fixed the Tailwind `flex` & icon sizing (`h-5 w-5`), and fixed the WXT/Next.js port `3000` clash (`port: 3002` in `wxt.config.ts`)
 - [x] **We Test:** `pnpm --filter extension build` and `pnpm --filter extension check-types` both passed with zero errors, and `localhost:3000` works cleanly!
@@ -54,6 +58,7 @@
 ---
 
 ### ✅ Task 3 — Round 1: Floating Sidebar UI on YouTube (Shadow DOM)
+
 - [x] **I Show (AI):** Replaced starter `content.ts` with `entrypoints/youtube.content/` using WXT's Shadow DOM (`createShadowRootUi`) + `cssInjectionMode: 'ui'`, and explained `index.tsx`, `style.css`, and `Sidebar.tsx` line by line
 - [x] **You Do (You):** Added video URL & title logs inside `useEffect` and `handleCaptureClick`, fixed `{video.videoId}`, and rendered `<p>{video.videoTitle}</p>` inside the sidebar
 - [x] **We Test:** Verified `<codeframe-sidebar>` + `#shadow-root (open)` on YouTube, and confirmed `pnpm --filter extension check-types` and `pnpm --filter extension build` both exited `0`!
@@ -62,6 +67,7 @@
 ---
 
 ### ✅ Task 4 — Round 1: Find YouTube's `<video>`, Skip Ads & Pause It
+
 - [x] **I Show (AI):** Created `apps/extension/utils/captureFrame.ts` with just the YouTube ad check (`.ad-showing`) and finding the `<video>` element
 - [x] **You Do (You):** Checked if the video stream loaded (`!video || video.videoWidth === 0`), paused it (`video.pause()`), logged its width/height, and called `captureYouTubeFrame()` from `handleCaptureClick` in `Sidebar.tsx`
 - [x] **We Test:** Tested BOTH live on YouTube! Caught a real ad (`{ok: false, error: 'Please wait for the YouTube ad to finish before capturing.'}`) and paused the real video (`Paused video: 854 480` → `{ok: true, width: 854, height: 480}`)!
@@ -70,6 +76,7 @@
 ---
 
 ### ✅ Task 4 — Round 2: Snap the Paused Frame onto an Invisible `<canvas>`
+
 - [x] **I Show (AI):** Updated `CaptureResult` in `captureFrame.ts`, added reader-friendly `if / else` width cap (`1280px` with single-division proportional height + `// Compact shortcut:`), created offscreen `<canvas>`, and grabbed `ctx` (`getContext('2d')`)
 - [x] **You Do (You):** Inside `try / catch`, stamped the video (`ctx.drawImage`), exported WebP (`canvas.toDataURL('image/webp', 0.85)`), logged KB size, and returned `timestamp` (`Math.floor`) + `frameBase64`
 - [x] **We Test:** Built and clicked **"Capture Current Frame"** on YouTube — logged `Captured frame: 854 x 480 30 KB`, `timestamp: 43`, and `{ ok: true, frameBase64: "data:image/webp;base64,..." }`!
@@ -77,10 +84,20 @@
 
 ---
 
+### ✅ Task 4 — Round 3: Show the Captured Screenshot Preview in `Sidebar.tsx`
+
+- [x] **I Show (AI):** Added `capturedFrame` and `captureError` state in `Sidebar.tsx`, handled `if (result.ok) ... else ...` in `handleCaptureClick`, cleared state on video switch, and rendered the error banner
+- [x] **You Do (You):** Rendered `{capturedFrame && (...)}` with the `<img src={capturedFrame} ... />` preview and **"Clear preview"** button (`onClick={() => { setCapturedFrame(null) }}`)
+- [x] **We Test:** Verified live on YouTube! Clicking **"Capture Current Frame"** paused the video, logged `854 x 480 122 KB` (`timestamp: 5`), displayed the frozen frame inside the sidebar, and **"Clear preview"** restored the initial hint cleanly!
+- **💡 What you learned:** How React conditional rendering (`{condition && (...)}`) swaps between error, preview, and empty states, why `w-full` fits any YouTube stream (`144p`–`4K`) inside the `380px` sidebar without overflowing or shrinking left, what `object-cover` does, and how `setTimeout` + `clearTimeout` + `MutationObserver` keep YouTube titles & state synced cleanly.
+
+---
+
 ## ⏳ Active Round (Up Next — One Tiny Piece at a Time!)
 
-### ⬜ Task 4 — Round 3: Show the Captured Screenshot Preview in `Sidebar.tsx`
-- [x] **I Show (AI):** Added `capturedFrame` and `captureError` state in `Sidebar.tsx`, handled `if (result.ok) ... else ...` in `handleCaptureClick`, cleared state on video switch, and rendered the error banner
-- [ ] **You Do (You):** Inside `{capturedFrame && (...)}`, display the `<img src={capturedFrame} ... />` preview and add a **"Clear preview"** button (`onClick={() => setCapturedFrame(null)}`)
-- [ ] **We Test:** Build, click **"Capture Current Frame"** on YouTube, see the paused frame appear inside the sidebar, test **"Clear preview"**, and confirm `pnpm --filter extension build` passes!
-- **💡 What you learned:** *(We will fill this in once Task 4 — Round 3 is ticked off!)*
+### ⬜ Task 5 — Round 1: Format Timestamps & Jump YouTube to Any Second
+
+- [x] **I Show (AI):** Extracted shared `findYouTubeVideo()` helper and added `formatTimestamp(totalSeconds)` in `captureFrame.ts` (handling `MM:SS` & `H:MM:SS` with `padStart`)
+- [ ] **You Do (You):** Write `export function seekYouTubeVideo(seconds: number): boolean` in `captureFrame.ts` to jump `video.currentTime` and play
+- [ ] **We Test:** Run `pnpm --filter extension check-types` (`0` errors!), then wire both into `Sidebar.tsx` in Round 2 so we can test clicking the timestamp badge live on YouTube!
+- **💡 What you learned:** _(We will fill this in once Task 5 — Round 1 is ticked off!)_

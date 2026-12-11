@@ -8,6 +8,14 @@ export type CaptureResult =
     }
   | { ok: false; error: string };
 
+/** Find YouTube's main `<video>` player element on the page (shared by capture & seek). */
+function findYouTubeVideo(): HTMLVideoElement | null {
+  return (
+    document.querySelector<HTMLVideoElement>('video.html5-main-video') ||
+    document.querySelector('video')
+  );
+}
+
 export function captureYouTubeFrame(): CaptureResult {
   // Stop cleanly if a YouTube ad is playing right now
   if (document.querySelector('.ad-showing')) {
@@ -19,9 +27,7 @@ export function captureYouTubeFrame(): CaptureResult {
   }
 
   // Find YouTube's <video> player element on the page
-  const video =
-    document.querySelector<HTMLVideoElement>('video.html5-main-video') ||
-    document.querySelector('video');
+  const video = findYouTubeVideo();
 
   // Make sure an active video stream has loaded
 
@@ -87,4 +93,43 @@ try {
 }
 
   
+}
+
+/** Turn raw seconds into a readable video badge like "00:05", "02:05", or "1:01:05". */
+export function formatTimestamp(totalSeconds: number): string {
+  const safeSeconds = Math.max(0, Math.floor(totalSeconds));
+  const hours = Math.floor(safeSeconds / 3600);
+  const minutes = Math.floor((safeSeconds % 3600) / 60);
+  const seconds = safeSeconds % 60;
+
+  const mm = String(minutes).padStart(2, '0');
+  const ss = String(seconds).padStart(2, '0');
+
+  if (hours > 0) {
+    return `${hours}:${mm}:${ss}`;
+  }
+
+  return `${mm}:${ss}`;
+  // Compact shortcut (same result):
+  // return hours > 0 ? `${hours}:${mm}:${ss}` : `${mm}:${ss}`;
+}
+
+// [YOUR TURN] Write `export function seekYouTubeVideo(seconds: number): boolean` below:
+// 1. Call `const video = findYouTubeVideo();`
+// 2. If `!video`, log '[CodeFrame Seek] No active <video> found.' and return false
+// 3. Jump the player: `video.currentTime = Math.max(0, seconds);`
+// 4. Resume playback safely: `video.play().catch(() => {});`
+// 5. Log '[CodeFrame Seek] Jumped to:' with `formatTimestamp(seconds)` and return true!
+
+
+export function seekYouTubeVideo(seconds:number): boolean{
+  const video = findYouTubeVideo();
+  if(!video){
+    console.log('[CodeFrame Seek] No active video found')
+    return false
+  }
+  video.currentTime = Math.max(0, seconds);
+  video.play().catch(() => {});
+  console.log('[CodeFrame Seek] Jumped to:', formatTimestamp(seconds));
+  return true
 }

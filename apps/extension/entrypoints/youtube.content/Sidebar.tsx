@@ -179,14 +179,22 @@ export default function Sidebar() {
               </p>
             )}
 
-            {/* [YOUR TURN] When capturedFrame exists ({capturedFrame && (...)}), show:
-                1. The preview <img src={capturedFrame} alt="Captured YouTube frame" className="w-full rounded-[10px] border border-zinc-800 object-cover" />
-                2. A "Clear preview" button with onClick={() => setCapturedFrame(null)}! */}
+            {/* Show helpful starting hint when neither a frame nor an error is present */}
             {!capturedFrame && !captureError && (
               <p className="text-center text-[12px] text-zinc-500">
                 Pause near code and click Capture to preview the frame.
               </p>
             )}
+
+            {/* Show the captured video frame preview and a clear button */}
+            {
+              capturedFrame && (
+                <div>
+                  <img src={capturedFrame} alt="Captured YouTube frame" className="w-full rounded-[10px] border border-zinc-800 object-cover" />
+                  <button className='mt-4 w-full items-center justify-center gap-[8px] rounded-[10px] bg-indigo-600 px-[14px] py-[10px] text-[13px] font-semibold text-white transition hover:bg-indigo-500' onClick={() => { setCapturedFrame(null) }}>Clear preview</button>
+                </div>
+              )
+            }
           </div>
         </div>
       )}
