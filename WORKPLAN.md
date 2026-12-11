@@ -98,7 +98,7 @@
 
 ---
 
-## ⬜ Task 4: Grab Just the Video Screenshot (`apps/extension` — Step 3: One Data Piece First)
+## ✅ Task 4: Grab Just the Video Screenshot (`apps/extension` — Step 3: One Data Piece First)
 
 **What you'll learn:** How JavaScript grabs a single image out of YouTube's `<video>` player using an invisible HTML5 `<canvas>`, shrinks it so it's fast (~80–150 KB WebP), and displays that image right inside your sidebar.
 
@@ -109,14 +109,14 @@
   - Resize down to max width `1280px` (preserving aspect ratio)
   - Draw to an offscreen `<canvas>` inside `try/catch` and export `canvas.toDataURL('image/webp', 0.85)`
   - Log `[CodeFrame Capture] Frame captured:` with `{ width, height, sizeKB, preview: frameBase64.slice(0, 45) }`
-- [ ] Update `Sidebar.tsx`:
+- [x] Update `Sidebar.tsx`:
   - [x] Wire **"Capture Current Frame"** to `captureYouTubeFrame()`
-  - [ ] Display the captured screenshot preview image (and clear/retake button) right in the sidebar
+  - [x] Display the captured screenshot preview image (and clear/retake button) right in the sidebar
 
 ### Try It Yourself & Verify
-- [ ] Open a YouTube coding video and press `F12` $\rightarrow$ **Console**
-- [ ] Click **"Capture Current Frame"** $\rightarrow$ confirm the video pauses, the exact frozen frame appears inside the sidebar, and `[CodeFrame Capture]` prints the image width, height, and KB size in the Console!
-- [ ] **STOP and wait for your approval before Task 5.**
+- [x] Open a YouTube coding video and press `F12` $\rightarrow$ **Console**
+- [x] Click **"Capture Current Frame"** $\rightarrow$ confirm the video pauses, the exact frozen frame appears inside the sidebar, and `[CodeFrame Capture]` prints the image width, height, and KB size in the Console!
+- [x] **Task 4 Complete! Waiting for your `"Next task"` before Task 5.**
 
 ---
 
