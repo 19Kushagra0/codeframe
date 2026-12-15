@@ -125,7 +125,7 @@
 **What you'll learn:** How to read `video.currentTime`, jump YouTube back to any saved second, and temporarily save cards in `chrome.storage.local` so you can test the whole sidebar UX before wiring up the backend.
 
 ### Checklist
-- [ ] Add `formatTimestamp(seconds)` (e.g., `125` $\rightarrow$ `"02:05"`) and `seekYouTubeVideo(seconds)` (sets `video.currentTime` & plays + logs `[CodeFrame Seek]`) to `captureFrame.ts`
+- [x] Add `formatTimestamp(seconds)` (e.g., `125` $\rightarrow$ `"02:05"`) and `seekYouTubeVideo(seconds)` (sets `video.currentTime` & plays + logs `[CodeFrame Seek]`) to `captureFrame.ts`
 - [ ] Update `Sidebar.tsx`:
   - Show the formatted `[MM:SS]` timestamp badge next to the captured screenshot
   - Add a `"Quick Note"` input, optional `"Paste/Edit Code"` textarea, and **"Save Snippet"** button

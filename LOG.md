@@ -7,9 +7,9 @@
 ## 📍 Current Bookmark (Where We Are Right Now)
 
 - **Current Task:** Task 5 — Timestamps, Video Seek & Notes (`apps/extension`)
-- **Current Round:** **Task 5 — Round 1** (Waiting on **Your Turn**: write `seekYouTubeVideo(seconds)` in `captureFrame.ts`)
-- **Active Files:** `apps/extension/utils/captureFrame.ts`
-- **Status:** "I Show" done (`findYouTubeVideo()` + `formatTimestamp()` added in `captureFrame.ts`). Ready for you to write `seekYouTubeVideo()`!
+- **Current Round:** **Task 5 — Round 3** (Waiting on **Your Turn**: finish `handleSaveSnippet`, add optional Code textarea + **"Save Snippet"** button in `Sidebar.tsx`)
+- **Active Files:** `apps/extension/entrypoints/youtube.content/Sidebar.tsx`
+- **Status:** Round 2 passed live on YouTube (`[00:01 ▶]` badge + `Clear` button)! "I Show" for Round 3 (`SnippetDTO`, note input, and save setup) is ready in `Sidebar.tsx`.
 
 ---
 
@@ -93,11 +93,29 @@
 
 ---
 
-## ⏳ Active Round (Up Next — One Tiny Piece at a Time!)
-
-### ⬜ Task 5 — Round 1: Format Timestamps & Jump YouTube to Any Second
+### ✅ Task 5 — Round 1: Format Timestamps & Jump YouTube to Any Second
 
 - [x] **I Show (AI):** Extracted shared `findYouTubeVideo()` helper and added `formatTimestamp(totalSeconds)` in `captureFrame.ts` (handling `MM:SS` & `H:MM:SS` with `padStart`)
-- [ ] **You Do (You):** Write `export function seekYouTubeVideo(seconds: number): boolean` in `captureFrame.ts` to jump `video.currentTime` and play
-- [ ] **We Test:** Run `pnpm --filter extension check-types` (`0` errors!), then wire both into `Sidebar.tsx` in Round 2 so we can test clicking the timestamp badge live on YouTube!
-- **💡 What you learned:** _(We will fill this in once Task 5 — Round 1 is ticked off!)_
+- [x] **You Do (You):** Wrote `seekYouTubeVideo(seconds)` in `captureFrame.ts` to find `<video>`, clamp `video.currentTime`, play safely with `.catch(() => {})`, and log the timestamp
+- [x] **We Test:** Verified `pnpm --filter extension check-types` (`tsc --noEmit`) passed with `0` errors!
+- **💡 What you learned:** Why `formatTimestamp` just turns seconds into human text while `captureYouTubeFrame` reads `video.currentTime` and `seekYouTubeVideo` sets `video.currentTime` to teleport the video back—and why `.catch(() => {})` prevents auto-play promise errors.
+
+---
+
+### ✅ Task 5 — Round 2: Clickable `[MM:SS]` Timestamp Badge in `Sidebar.tsx`
+
+- [x] **I Show (AI):** Imported `formatTimestamp` & `seekYouTubeVideo` in `Sidebar.tsx`, added `capturedTimestamp` state, and saved/cleared it alongside `capturedFrame`
+- [x] **You Do (You):** Placed the clickable `[00:01 ▶]` jump badge and `Clear` button cleanly side-by-side above the captured `<img>`
+- [x] **We Test:** Tested live on YouTube! Scrubbing away and clicking `00:01 ▶` jumped the video back and resumed play, and `Clear` wiped both preview & time cleanly!
+- **💡 What you learned:** Why checking `capturedTimestamp !== null` prevents a `0` bug at `0:00`, how moving `setCapturedTimestamp(null)` onto `Clear` keeps the jump badge reusable, and how to tune Antigravity Tab (`Slow` / `Tab to Jump: Off`) so autocomplete stops colliding mid-word.
+
+---
+
+## ⏳ Active Round (Up Next — One Tiny Piece at a Time!)
+
+### ⬜ Task 5 — Round 3: Quick Note, Optional Code & Save Locally (`chrome.storage.local`)
+
+- [x] **I Show (AI):** Added `SnippetDTO` type import, `userNote` / `manualCode` / `savedSnippets` states, the **Quick Note** input box, and the starter `handleSaveSnippet` builder
+- [ ] **You Do (You):** Finish `handleSaveSnippet` (`setSavedSnippets`, `chrome.storage.local.set`, Console log, reset inputs) and add the optional Code `<textarea>` + **"Save Snippet"** button
+- [ ] **We Test:** Capture a frame on YouTube, type a Quick Note, click **"Save Snippet"**, and verify `[CodeFrame Storage] Saved locally:` prints in Console!
+- **💡 What you learned:** _(We will fill this in once Task 5 — Round 3 is ticked off!)_

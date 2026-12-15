@@ -114,14 +114,7 @@ export function formatTimestamp(totalSeconds: number): string {
   // return hours > 0 ? `${hours}:${mm}:${ss}` : `${mm}:${ss}`;
 }
 
-// [YOUR TURN] Write `export function seekYouTubeVideo(seconds: number): boolean` below:
-// 1. Call `const video = findYouTubeVideo();`
-// 2. If `!video`, log '[CodeFrame Seek] No active <video> found.' and return false
-// 3. Jump the player: `video.currentTime = Math.max(0, seconds);`
-// 4. Resume playback safely: `video.play().catch(() => {});`
-// 5. Log '[CodeFrame Seek] Jumped to:' with `formatTimestamp(seconds)` and return true!
-
-
+/** Jump YouTube's `<video>` player to `seconds` and resume playback. */
 export function seekYouTubeVideo(seconds:number): boolean{
   const video = findYouTubeVideo();
   if(!video){
