@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Camera, X, Zap } from 'lucide-react';
-// Helper that pauses YouTube and grabs a WebP frame (`@/` = apps/extension/)
-import { captureYouTubeFrame } from '@/utils/captureFrame';
+import type { SnippetDTO } from '@codeframe/shared';
+// Helpers to pause YouTube, grab a WebP frame, format time, and jump to a second
+import {
+  captureYouTubeFrame,
+  formatTimestamp,
+  seekYouTubeVideo,
+} from '@/utils/captureFrame';
 
 interface ActiveVideo {
   videoId: string;
@@ -46,9 +51,14 @@ export default function Sidebar() {
     () => { return getActiveYouTubeVideo() }
 
   );
-  // Store the latest captured WebP screenshot or a polite error message
+  // Store the latest captured WebP screenshot, its video second, or a polite error message
   const [capturedFrame, setCapturedFrame] = useState<string | null>(null);
+  const [capturedTimestamp, setCapturedTimestamp] = useState<number | null>(null);
   const [captureError, setCaptureError] = useState<string | null>(null);
+  // Store note/code inputs and temporarily saved cards for Round 3
+  const [userNote, setUserNote] = useState('');
+  const [manualCode, setManualCode] = useState('');
+  const [savedSnippets, setSavedSnippets] = useState<SnippetDTO[]>([]);
 
   // Listen for YouTube video switches (YouTube changes videos without reloading the page!)
   useEffect(() => {
@@ -57,7 +67,10 @@ export default function Sidebar() {
     const syncVideo = () => {
       setVideo(getActiveYouTubeVideo());
       setCapturedFrame(null);
+      setCapturedTimestamp(null);
       setCaptureError(null);
+      setUserNote('');
+      setManualCode('');
       // YouTube sometimes updates the title a moment after navigation finishes
       window.clearTimeout(timeoutId);
       timeoutId = window.setTimeout(() => {
@@ -109,13 +122,53 @@ export default function Sidebar() {
     const result = captureYouTubeFrame();
     console.log('[CodeFrame Sidebar] Capture result:', result);
 
-    // Save the screenshot on success, or show the error message if blocked
+    // Save the screenshot + second on success, or show the error message if blocked
     if (result.ok) {
       setCaptureError(null);
       setCapturedFrame(result.frameBase64);
+      setCapturedTimestamp(result.timestamp);
     } else {
       setCaptureError(result.error);
     }
+  };
+
+  // Build one saved snippet card and persist it into Chrome's local storage
+  const handleSaveSnippet = async () => {
+    if (!capturedFrame || capturedTimestamp === null) {
+      return;
+    }
+
+    const trimmedNote = userNote.trim();
+    const trimmedCode = manualCode.trim();
+
+    let noteValue: string | null = null;
+    if (trimmedNote) {
+      noteValue = trimmedNote;
+    }
+    // Compact shortcut (same result):
+    // const noteValue = trimmedNote || null;
+
+    const newSnippet: SnippetDTO = {
+      id: crypto.randomUUID(),
+      videoId: video.videoId,
+      videoUrl: video.videoUrl,
+      videoTitle: video.videoTitle,
+      timestamp: capturedTimestamp,
+      frameBase64: capturedFrame,
+      extractedCode: trimmedCode || '// Saved locally — AI extracts code in Task 7',
+      language: trimmedCode ? 'text' : 'pending',
+      explanation: trimmedNote || 'Captured from YouTube',
+      userNote: noteValue,
+      createdAt: new Date().toISOString(),
+    };
+
+    const nextSnippets = [newSnippet, ...savedSnippets];
+
+    // [YOUR TURN] Save `nextSnippets` locally right below:
+    // 1. Update React state: setSavedSnippets(nextSnippets);
+    // 2. Save into Chrome storage: await chrome.storage.local.set({ codeframe_snippets: nextSnippets });
+    // 3. Log in Console: console.log('[CodeFrame Storage] Saved locally:', newSnippet);
+    // 4. Reset the preview and note/code inputs back to null / ''!
   };
 
   return (
@@ -162,7 +215,7 @@ export default function Sidebar() {
           </div>
 
           {/* Body / Capture Action */}
-          <div className="flex flex-col gap-[12px] p-[16px]">
+          <div className="flex max-h-[80vh] flex-col gap-[12px] overflow-y-auto p-[16px]">
             <button
               type="button"
               onClick={handleCaptureClick}
@@ -186,15 +239,55 @@ export default function Sidebar() {
               </p>
             )}
 
-            {/* Show the captured video frame preview and a clear button */}
-            {
-              capturedFrame && (
-                <div>
-                  <img src={capturedFrame} alt="Captured YouTube frame" className="w-full rounded-[10px] border border-zinc-800 object-cover" />
-                  <button className='mt-4 w-full items-center justify-center gap-[8px] rounded-[10px] bg-indigo-600 px-[14px] py-[10px] text-[13px] font-semibold text-white transition hover:bg-indigo-500' onClick={() => { setCapturedFrame(null) }}>Clear preview</button>
-                </div>
-              )
-            }
+            {/* Show the captured video frame preview, jump timestamp button, and note/save form */}
+            {capturedFrame && (
+              <div className="flex flex-col gap-[10px]">
+                {capturedTimestamp !== null && (
+                  <div className="flex items-center justify-between gap-[8px]">
+                    <button
+                      type="button"
+                      className="flex items-center gap-[6px] rounded-[6px] bg-indigo-500/20 px-[10px] py-[5px] font-mono text-[12px] font-medium text-indigo-300 transition hover:bg-indigo-500/30"
+                      onClick={() => {
+                        seekYouTubeVideo(capturedTimestamp);
+                      }}
+                    >
+                      {formatTimestamp(capturedTimestamp)} ▶
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCapturedTimestamp(null);
+                        setCapturedFrame(null);
+                        setUserNote('');
+                        setManualCode('');
+                      }}
+                      className="rounded-[6px] bg-zinc-800 px-[10px] py-[5px] font-mono text-[12px] font-medium text-zinc-200 transition hover:bg-zinc-700"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                )}
+
+                <img
+                  src={capturedFrame}
+                  alt="Captured YouTube frame"
+                  className="w-full rounded-[10px] border border-zinc-800 object-cover"
+                />
+
+                {/* Quick Note controlled input */}
+                <input
+                  type="text"
+                  value={userNote}
+                  onChange={(event) => setUserNote(event.target.value)}
+                  placeholder="Quick note (e.g. Custom hook for debouncing)"
+                  className="w-full rounded-[8px] border border-zinc-700 bg-zinc-900 px-[12px] py-[8px] text-[12px] text-zinc-100 placeholder:text-zinc-500 focus:border-indigo-500 focus:outline-none"
+                />
+
+                {/* [YOUR TURN] Right below:
+                    1. Add an optional <textarea> bound to `manualCode` / `setManualCode` (placeholder: "Optional: paste/type code here...")
+                    2. Add a "Save Snippet" <button type="button" onClick={handleSaveSnippet} ...> button! */}
+              </div>
+            )}
           </div>
         </div>
       )}
