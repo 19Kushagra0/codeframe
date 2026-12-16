@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Camera, X, Zap } from 'lucide-react';
+import { Camera, Chrome, X, Zap } from 'lucide-react';
 import type { SnippetDTO } from '@codeframe/shared';
 // Helpers to pause YouTube, grab a WebP frame, format time, and jump to a second
 import {
@@ -122,6 +122,8 @@ export default function Sidebar() {
     const result = captureYouTubeFrame();
     console.log('[CodeFrame Sidebar] Capture result:', result);
 
+    console.log("capturedTimestamp: ", capturedTimestamp);
+
     // Save the screenshot + second on success, or show the error message if blocked
     if (result.ok) {
       setCaptureError(null);
@@ -169,7 +171,15 @@ export default function Sidebar() {
     // 2. Save into Chrome storage: await chrome.storage.local.set({ codeframe_snippets: nextSnippets });
     // 3. Log in Console: console.log('[CodeFrame Storage] Saved locally:', newSnippet);
     // 4. Reset the preview and note/code inputs back to null / ''!
-  };
+
+    setSavedSnippets(nextSnippets);
+    // localStorage.setItem("nextSnippets", JSON.stringify(nextSnippets))
+
+    await browser.storage.local.set({ codeFrame_snippets: nextSnippets });
+    console.log("[codeFrame_snippets] : ", nextSnippets);
+
+
+  }
 
   return (
     <div className="fixed right-[16px] top-[64px] z-[9999] font-sans text-zinc-100">
