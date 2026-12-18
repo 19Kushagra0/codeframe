@@ -15,8 +15,8 @@
 - [x] **Task 1:** Shared data types (`packages/shared`) & `.gitignore`
 - [x] **Task 2:** Extension setup + **Popup UI** + Popup Console logs (`apps/extension`)
 - [x] **Task 3:** YouTube **Sidebar UI** (Content Script + Shadow DOM) (`apps/extension`)
-- [ ] **Task 4:** Grab **just the video screenshot image** + preview & logs (`apps/extension`)
-- [ ] **Task 5:** Add **timestamp, video seek, ad-guard & notes** (`apps/extension`)
+- [x] **Task 4:** Grab **just the video screenshot image** + preview & logs (`apps/extension`)
+- [x] **Task 5:** Add **timestamp, video seek, ad-guard & notes** (`apps/extension`)
 - [ ] **Task 6:** Build the **Next.js Backend API**, local JSON storage & placeholder AI (`apps/web`)
 - [ ] **Task 7:** Connect **Content $\rightarrow$ Background $\rightarrow$ Next.js API** & watch the live relay (`apps/extension`)
 - [ ] **Task 8:** Build the searchable **Study Dashboard** website (`apps/web`)
@@ -120,23 +120,23 @@
 
 ---
 
-## ⬜ Task 5: Timestamps, Video Seek & Notes (`apps/extension` — Step 4: Full Sidebar Functionality)
+## ✅ Task 5: Timestamps, Video Seek & Notes (`apps/extension` — Step 4: Full Sidebar Functionality)
 
-**What you'll learn:** How to read `video.currentTime`, jump YouTube back to any saved second, and temporarily save cards in `chrome.storage.local` so you can test the whole sidebar UX before wiring up the backend.
+**What you'll learn:** How to read `video.currentTime`, jump YouTube back to any saved second, and temporarily save cards in `browser.storage.local` so you can test the whole sidebar UX before wiring up the backend.
 
 ### Checklist
 - [x] Add `formatTimestamp(seconds)` (e.g., `125` $\rightarrow$ `"02:05"`) and `seekYouTubeVideo(seconds)` (sets `video.currentTime` & plays + logs `[CodeFrame Seek]`) to `captureFrame.ts`
-- [ ] Update `Sidebar.tsx`:
+- [x] Update `Sidebar.tsx`:
   - [x] Show the formatted `[MM:SS]` timestamp badge next to the captured screenshot
   - [x] Add a `"Quick Note"` input, optional `"Paste/Edit Code"` textarea, and **"Save Snippet"** button
-  - [x] Temporarily store saved cards in `chrome.storage.local` (logging `[CodeFrame Storage] Saved locally:` with the snippet object)
-  - [ ] Render saved cards for the current video with clickable `[MM:SS]` buttons that jump the YouTube player straight back to that second
+  - [x] Temporarily store saved cards in `browser.storage.local` (logging `[codeFrame_snippets]` with the saved array)
+  - [x] Render saved cards for the current video with clickable `[MM:SS]` buttons that jump the YouTube player straight back to that second
 
 ### Try It Yourself & Verify
-- [ ] Capture a frame on YouTube, type a quick note, and click **"Save Snippet"**
-- [ ] Scrub the YouTube video to a totally different time
-- [ ] Click your saved `[MM:SS]` badge $\rightarrow$ watch YouTube jump right back to that second and check `[CodeFrame Seek]` in the Console!
-- [ ] **STOP and wait for your approval before Task 6.**
+- [x] Capture a frame on YouTube, type a quick note, and click **"Save Snippet"**
+- [x] Scrub the YouTube video to a totally different time
+- [x] Click your saved `[MM:SS]` badge $\rightarrow$ watch YouTube jump right back to that second and verify saved cards still load after refreshing YouTube!
+- [x] **Task 5 Complete! Waiting for your `"Next task"` before Task 6.**
 
 ---
 

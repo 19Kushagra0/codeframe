@@ -10,9 +10,9 @@
 
 ## 📍 Current Bookmark (See [LOG.md](./LOG.md) for Live Round Details)
 
-- **Active Task:** Task 5 — Timestamps, Video Seek & Notes (`apps/extension`)
-- **Current Round:** **Task 5, Round 4** (Loading saved cards after refresh + rendering the cards list in `Sidebar.tsx`)
-- **Last Completed:** Task 4 (YouTube ad check, pause, WebP `<canvas>` capture, and sidebar `<img>` preview + Clear button)
+- **Active Task:** Task 5 Complete ✅ — Waiting for `"Next task"` before Task 6 (`apps/web`)
+- **Current Round:** Paused cleanly after **Task 5, Round 4**
+- **Last Completed:** Task 5 (Timestamps, YouTube seeking, local `browser.storage.local` save/reload, and saved snippet cards with `<pre>` & clickable jump buttons)
 
 ---
 

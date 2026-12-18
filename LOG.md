@@ -6,10 +6,10 @@
 
 ## 📍 Current Bookmark (Where We Are Right Now)
 
-- **Current Task:** Task 5 — Timestamps, Video Seek & Notes (`apps/extension`)
-- **Current Round:** **Task 5 — Round 4** (Waiting on **Your Turn**: render the saved cards list `videoSnippets.map(...)` with clickable timestamp jump buttons in `Sidebar.tsx`)
-- **Active Files:** `apps/extension/entrypoints/youtube.content/Sidebar.tsx`
-- **Status:** Round 3 passed live on YouTube (`browser.storage.local.set`, `Save Snippet`, 4 saved cards in Console)! "I Show" for Round 4 (`browser.storage.local.get` reload + `videoSnippets` filter) is ready in `Sidebar.tsx`.
+- **Current Task:** Task 5 Complete ✅ — Ready for **Task 6** (`apps/web` — Next.js Backend API & Local JSON Storage)
+- **Current Round:** **Paused after Task 5 — Round 4** (Waiting for you to say **`"Next task"`** before starting Task 6!)
+- **Active Files:** `apps/extension/utils/captureFrame.ts`, `apps/extension/entrypoints/youtube.content/Sidebar.tsx`
+- **Status:** Task 5 verified live on YouTube! Refreshing the page kept `SAVED SNIPPETS (3)` loaded from `browser.storage.local`, skipped `null` notes cleanly, rendered `<pre>` code blocks, and clicking `00:02 ▶` jumped the YouTube player back to `0:02` and played.
 
 ---
 
@@ -111,8 +111,6 @@
 
 ---
 
-## ⏳ Active Round (Up Next — One Tiny Piece at a Time!)
-
 ### ✅ Task 5 — Round 3: Quick Note, Optional Code & Save Locally (`browser.storage.local`)
 
 - [x] **I Show (AI):** Added `SnippetDTO` type import, `userNote` / `manualCode` / `savedSnippets` states, the **Quick Note** input box, and the starter `handleSaveSnippet` builder
@@ -122,11 +120,15 @@
 
 ---
 
-## ⏳ Active Round (Up Next — One Tiny Piece at a Time!)
+### ✅ Task 5 — Round 4: Reload Saved Cards & Show the Cards List in `Sidebar.tsx`
 
-### ⬜ Task 5 — Round 4: Reload Saved Cards & Show the Cards List in `Sidebar.tsx`
+- [x] **I Show (AI):** Added a `useEffect` calling `browser.storage.local.get('codeFrame_snippets')` on load, checked `Array.isArray(items)`, filtered `videoSnippets` for the active video, and added the `"Saved Snippets"` header container
+- [x] **You Do (You):** Rendered `videoSnippets.map((snippet) => ...)` cards with clickable timestamp jump buttons (`seekYouTubeVideo(snippet.timestamp)`), optional `{snippet.userNote}` paragraph, and `<pre>` code box
+- [x] **We Test:** Verified live on YouTube (`FINAL LIFE: End of an era`)! After refreshing YouTube, `SAVED SNIPPETS (3)` reloaded from `browser.storage.local` (`00:16 ▶`, `00:02 ▶`, `05:07 ▶`), cards without notes skipped the note line cleanly, and clicking `00:02 ▶` jumped YouTube right back to `0:02` and played!
+- **💡 What you learned:** Why Chrome storage returns a dictionary object (`stored.codeFrame_snippets`), what `Array.isArray(...)` checks, what `as SnippetDTO[]` tells TypeScript (and why it compiles away at runtime), and why the `<pre>` (preformatted text) tag preserves exact spaces, indentation, and line breaks for saved code.
 
-- [x] **I Show (AI):** Added a `useEffect` calling `browser.storage.local.get('codeFrame_snippets')` on load, filtered `videoSnippets` for the active video, and added the `"Saved Snippets"` header container
-- [ ] **You Do (You):** Render `videoSnippets.map((snippet) => ...)` cards with clickable timestamp jump buttons (`seekYouTubeVideo(snippet.timestamp)`), optional `snippet.userNote`, and `<pre>` code block
-- [ ] **We Test:** Capture & save a card, **refresh YouTube (`F5`)**, confirm the saved card still appears under **"Saved Snippets"**, scrub ahead, and click its timestamp badge to jump YouTube back!
-- **💡 What you learned:** _(We will fill this in once Task 5 — Round 4 is ticked off!)_
+---
+
+## ⏸️ Ready for Next Task
+
+Waiting for your **"Next task"** approval to begin **Task 6 — Round 1** (`apps/web`: Next.js Backend API & Local JSON Storage)!
