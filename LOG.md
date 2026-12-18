@@ -7,9 +7,9 @@
 ## 📍 Current Bookmark (Where We Are Right Now)
 
 - **Current Task:** Task 5 — Timestamps, Video Seek & Notes (`apps/extension`)
-- **Current Round:** **Task 5 — Round 3** (Waiting on **Your Turn**: finish `handleSaveSnippet`, add optional Code textarea + **"Save Snippet"** button in `Sidebar.tsx`)
+- **Current Round:** **Task 5 — Round 4** (Waiting on **Your Turn**: render the saved cards list `videoSnippets.map(...)` with clickable timestamp jump buttons in `Sidebar.tsx`)
 - **Active Files:** `apps/extension/entrypoints/youtube.content/Sidebar.tsx`
-- **Status:** Round 2 passed live on YouTube (`[00:01 ▶]` badge + `Clear` button)! "I Show" for Round 3 (`SnippetDTO`, note input, and save setup) is ready in `Sidebar.tsx`.
+- **Status:** Round 3 passed live on YouTube (`browser.storage.local.set`, `Save Snippet`, 4 saved cards in Console)! "I Show" for Round 4 (`browser.storage.local.get` reload + `videoSnippets` filter) is ready in `Sidebar.tsx`.
 
 ---
 
@@ -113,9 +113,20 @@
 
 ## ⏳ Active Round (Up Next — One Tiny Piece at a Time!)
 
-### ⬜ Task 5 — Round 3: Quick Note, Optional Code & Save Locally (`chrome.storage.local`)
+### ✅ Task 5 — Round 3: Quick Note, Optional Code & Save Locally (`browser.storage.local`)
 
 - [x] **I Show (AI):** Added `SnippetDTO` type import, `userNote` / `manualCode` / `savedSnippets` states, the **Quick Note** input box, and the starter `handleSaveSnippet` builder
-- [ ] **You Do (You):** Finish `handleSaveSnippet` (`setSavedSnippets`, `chrome.storage.local.set`, Console log, reset inputs) and add the optional Code `<textarea>` + **"Save Snippet"** button
-- [ ] **We Test:** Capture a frame on YouTube, type a Quick Note, click **"Save Snippet"**, and verify `[CodeFrame Storage] Saved locally:` prints in Console!
-- **💡 What you learned:** _(We will fill this in once Task 5 — Round 3 is ticked off!)_
+- [x] **You Do (You):** Switched to WXT's `browser.storage.local.set({ codeFrame_snippets: nextSnippets })`, reset all 4 preview/input states, and added the optional Code `<textarea>` + green **"Save Snippet"** button
+- [x] **We Test:** Verified live on YouTube! Capturing, typing `"zxc"`, and clicking **"Save Snippet"** cleared the preview and logged 4 saved cards (`[codeFrame_snippets] : (4) [...]`) in Console!
+- **💡 What you learned:** Why `chrome.storage.local` / `browser.storage.local` needs `await` and isolates extension data from `youtube.com`'s 5 MB `localStorage`, why TypeScript skips labels when initial values already have a clear type (`.trim()`, `''`), why `if ("")` is `false` (turning empty notes cleanly into `null`), and why `React setState` prints the previous value inside the same click handler.
+
+---
+
+## ⏳ Active Round (Up Next — One Tiny Piece at a Time!)
+
+### ⬜ Task 5 — Round 4: Reload Saved Cards & Show the Cards List in `Sidebar.tsx`
+
+- [x] **I Show (AI):** Added a `useEffect` calling `browser.storage.local.get('codeFrame_snippets')` on load, filtered `videoSnippets` for the active video, and added the `"Saved Snippets"` header container
+- [ ] **You Do (You):** Render `videoSnippets.map((snippet) => ...)` cards with clickable timestamp jump buttons (`seekYouTubeVideo(snippet.timestamp)`), optional `snippet.userNote`, and `<pre>` code block
+- [ ] **We Test:** Capture & save a card, **refresh YouTube (`F5`)**, confirm the saved card still appears under **"Saved Snippets"**, scrub ahead, and click its timestamp badge to jump YouTube back!
+- **💡 What you learned:** _(We will fill this in once Task 5 — Round 4 is ticked off!)_

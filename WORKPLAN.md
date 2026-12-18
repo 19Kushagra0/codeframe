@@ -127,10 +127,10 @@
 ### Checklist
 - [x] Add `formatTimestamp(seconds)` (e.g., `125` $\rightarrow$ `"02:05"`) and `seekYouTubeVideo(seconds)` (sets `video.currentTime` & plays + logs `[CodeFrame Seek]`) to `captureFrame.ts`
 - [ ] Update `Sidebar.tsx`:
-  - Show the formatted `[MM:SS]` timestamp badge next to the captured screenshot
-  - Add a `"Quick Note"` input, optional `"Paste/Edit Code"` textarea, and **"Save Snippet"** button
-  - Temporarily store saved cards in `chrome.storage.local` (logging `[CodeFrame Storage] Saved locally:` with the snippet object)
-  - Render saved cards for the current video with clickable `[MM:SS]` buttons that jump the YouTube player straight back to that second
+  - [x] Show the formatted `[MM:SS]` timestamp badge next to the captured screenshot
+  - [x] Add a `"Quick Note"` input, optional `"Paste/Edit Code"` textarea, and **"Save Snippet"** button
+  - [x] Temporarily store saved cards in `chrome.storage.local` (logging `[CodeFrame Storage] Saved locally:` with the snippet object)
+  - [ ] Render saved cards for the current video with clickable `[MM:SS]` buttons that jump the YouTube player straight back to that second
 
 ### Try It Yourself & Verify
 - [ ] Capture a frame on YouTube, type a quick note, and click **"Save Snippet"**
