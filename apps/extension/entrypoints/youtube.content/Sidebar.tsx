@@ -99,6 +99,19 @@ export default function Sidebar() {
     };
   }, []);
 
+  // Load previously saved cards back from Chrome storage when the sidebar first opens
+  useEffect(() => {
+    const loadSavedSnippets = async () => {
+      const stored = await browser.storage.local.get('codeFrame_snippets');
+      const items = stored.codeFrame_snippets;
+      if (Array.isArray(items)) {
+        setSavedSnippets(items as SnippetDTO[]);
+      }
+    };
+
+    loadSavedSnippets();
+  }, []);
+
   // Runs whenever you open a video or switch to a new video
   useEffect(() => {
 
@@ -114,6 +127,11 @@ export default function Sidebar() {
   if (!video) {
     return null;
   }
+
+  // Pick only saved cards that belong to the YouTube video you're watching right now
+  const videoSnippets = savedSnippets.filter(
+    (snippet) => snippet.videoId === video.videoId,
+  );
 
   const handleCaptureClick = () => {
     console.log('[CodeFrame Content] Video Title:', video.videoTitle);
@@ -143,12 +161,18 @@ export default function Sidebar() {
     const trimmedNote = userNote.trim();
     const trimmedCode = manualCode.trim();
 
+
     let noteValue: string | null = null;
     if (trimmedNote) {
       noteValue = trimmedNote;
     }
+
+
+
     // Compact shortcut (same result):
     // const noteValue = trimmedNote || null;
+
+
 
     const newSnippet: SnippetDTO = {
       id: crypto.randomUUID(),
@@ -166,19 +190,16 @@ export default function Sidebar() {
 
     const nextSnippets = [newSnippet, ...savedSnippets];
 
-    // [YOUR TURN] Save `nextSnippets` locally right below:
-    // 1. Update React state: setSavedSnippets(nextSnippets);
-    // 2. Save into Chrome storage: await chrome.storage.local.set({ codeframe_snippets: nextSnippets });
-    // 3. Log in Console: console.log('[CodeFrame Storage] Saved locally:', newSnippet);
-    // 4. Reset the preview and note/code inputs back to null / ''!
-
+    // Update UI list, persist to Chrome storage, and reset the preview form
     setSavedSnippets(nextSnippets);
-    // localStorage.setItem("nextSnippets", JSON.stringify(nextSnippets))
 
     await browser.storage.local.set({ codeFrame_snippets: nextSnippets });
     console.log("[codeFrame_snippets] : ", nextSnippets);
 
-
+    setUserNote("");
+    setManualCode("");
+    setCapturedFrame(null);
+    setCapturedTimestamp(null);
   }
 
   return (
@@ -293,9 +314,40 @@ export default function Sidebar() {
                   className="w-full rounded-[8px] border border-zinc-700 bg-zinc-900 px-[12px] py-[8px] text-[12px] text-zinc-100 placeholder:text-zinc-500 focus:border-indigo-500 focus:outline-none"
                 />
 
-                {/* [YOUR TURN] Right below:
-                    1. Add an optional <textarea> bound to `manualCode` / `setManualCode` (placeholder: "Optional: paste/type code here...")
-                    2. Add a "Save Snippet" <button type="button" onClick={handleSaveSnippet} ...> button! */}
+                {/* Code textarea and Save Snippet action */}
+                <div className="flex flex-col gap-[8px]">
+                  <textarea
+                    rows={3}
+                    value={manualCode}
+                    onChange={(e) => { setManualCode(e.target.value) }}
+                    placeholder="Optional: paste/type code here..."
+                    className="w-full rounded-[8px] border border-zinc-700 bg-zinc-900 px-[12px] py-[8px] font-mono text-[12px] text-zinc-100 placeholder:text-zinc-500 focus:border-indigo-500 focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleSaveSnippet}
+                    className="flex w-full items-center justify-center rounded-[10px] bg-emerald-600 px-[14px] py-[10px] text-[13px] font-semibold text-white transition hover:bg-emerald-500"
+                  >
+                    Save Snippet
+                  </button>
+                </div>
+
+
+              </div>
+            )}
+
+            {/* List of saved cards for the active YouTube video */}
+            {videoSnippets.length > 0 && (
+              <div className="mt-[4px] flex flex-col gap-[8px] border-t border-zinc-800 pt-[12px]">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                  Saved Snippets ({videoSnippets.length})
+                </p>
+
+                {/* [YOUR TURN] Render each saved card using `videoSnippets.map((snippet) => (...))`:
+                    - Put `key={snippet.id}` on each card <div>
+                    - Show a clickable timestamp button `formatTimestamp(snippet.timestamp)` calling `seekYouTubeVideo(snippet.timestamp)`
+                    - If `snippet.userNote` exists, show it
+                    - Show `<pre>` with `snippet.extractedCode`! */}
               </div>
             )}
           </div>

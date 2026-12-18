@@ -11,7 +11,7 @@
 ## 📍 Current Bookmark (See [LOG.md](./LOG.md) for Live Round Details)
 
 - **Active Task:** Task 5 — Timestamps, Video Seek & Notes (`apps/extension`)
-- **Current Round:** **Task 5, Round 3** (Adding Quick Note, optional Code box, and saving cards locally in `chrome.storage.local`)
+- **Current Round:** **Task 5, Round 4** (Loading saved cards after refresh + rendering the cards list in `Sidebar.tsx`)
 - **Last Completed:** Task 4 (YouTube ad check, pause, WebP `<canvas>` capture, and sidebar `<img>` preview + Clear button)
 
 ---
