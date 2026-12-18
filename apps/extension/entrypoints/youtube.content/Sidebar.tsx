@@ -55,7 +55,7 @@ export default function Sidebar() {
   const [capturedFrame, setCapturedFrame] = useState<string | null>(null);
   const [capturedTimestamp, setCapturedTimestamp] = useState<number | null>(null);
   const [captureError, setCaptureError] = useState<string | null>(null);
-  // Store note/code inputs and temporarily saved cards for Round 3
+  // Store note/code inputs and locally saved snippet cards
   const [userNote, setUserNote] = useState('');
   const [manualCode, setManualCode] = useState('');
   const [savedSnippets, setSavedSnippets] = useState<SnippetDTO[]>([]);
@@ -192,6 +192,7 @@ export default function Sidebar() {
 
     // Update UI list, persist to Chrome storage, and reset the preview form
     setSavedSnippets(nextSnippets);
+    // localStorage.setItem("nextSnippets", JSON.stringify(nextSnippets))
 
     await browser.storage.local.set({ codeFrame_snippets: nextSnippets });
     console.log("[codeFrame_snippets] : ", nextSnippets);
@@ -343,11 +344,31 @@ export default function Sidebar() {
                   Saved Snippets ({videoSnippets.length})
                 </p>
 
-                {/* [YOUR TURN] Render each saved card using `videoSnippets.map((snippet) => (...))`:
-                    - Put `key={snippet.id}` on each card <div>
-                    - Show a clickable timestamp button `formatTimestamp(snippet.timestamp)` calling `seekYouTubeVideo(snippet.timestamp)`
-                    - If `snippet.userNote` exists, show it
-                    - Show `<pre>` with `snippet.extractedCode`! */}
+                {/* Render each saved snippet card with a clickable timestamp jump button, optional note, and code box */}
+                {videoSnippets.map((snippet) => {
+                  return (
+                    <div
+                      key={snippet.id}
+                      className="flex flex-col gap-[6px] rounded-[8px] border border-zinc-800 bg-zinc-900/70 p-[10px]"
+                    >
+                      <button
+                        type="button"
+                        className="self-start rounded-[6px] bg-indigo-500/20 px-[8px] py-[3px] font-mono text-[11px] font-medium text-indigo-300 transition hover:bg-indigo-500/30"
+                        onClick={() => {
+                          seekYouTubeVideo(snippet.timestamp);
+                        }}
+                      >
+                        {formatTimestamp(snippet.timestamp)} ▶
+                      </button>
+
+                      {/* Optional user note and saved code box */}
+                      {snippet.userNote && (<p className="text-[12px] text-zinc-200">{snippet.userNote}</p>)}
+                      <pre className="max-h-[120px] overflow-auto rounded-[6px] bg-zinc-950 p-[8px] font-mono text-[11px] text-zinc-300">{snippet.extractedCode}</pre>
+                    </div>
+                  );
+                })}
+
+
               </div>
             )}
           </div>
