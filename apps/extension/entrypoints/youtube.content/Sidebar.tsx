@@ -187,7 +187,6 @@ export default function Sidebar() {
 
     // Update UI list, persist to Chrome storage, and reset the preview form
     setSavedSnippets(nextSnippets);
-    // localStorage.setItem("nextSnippets", JSON.stringify(nextSnippets))
 
     await browser.storage.local.set({ codeFrame_snippets: nextSnippets });
     console.log("[codeFrame_snippets] : ", nextSnippets);
