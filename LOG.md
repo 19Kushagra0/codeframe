@@ -6,10 +6,10 @@
 
 ## 📍 Current Bookmark (Where We Are Right Now)
 
-- **Current Task:** Task 5 Complete ✅ — Ready for **Task 6** (`apps/web` — Next.js Backend API & Local JSON Storage)
-- **Current Round:** **Paused after Task 5 — Round 4** (Waiting for you to say **`"Next task"`** before starting Task 6!)
-- **Active Files:** `apps/extension/utils/captureFrame.ts`, `apps/extension/entrypoints/youtube.content/Sidebar.tsx`
-- **Status:** Task 5 verified live on YouTube! Refreshing the page kept `SAVED SNIPPETS (3)` loaded from `browser.storage.local`, skipped `null` notes cleanly, rendered `<pre>` code blocks, and clicking `00:02 ▶` jumped the YouTube player back to `0:02` and played.
+- **Current Task:** Task 6 — Next.js Backend API, Local File Save & Mock AI (`apps/web`)
+- **Current Round:** **Task 6 — Round 1** (Waiting on **Your Turn**: return JSON + log in `GET()` inside `apps/web/app/api/health/route.ts`)
+- **Active Files:** `apps/web/next.config.js`, `apps/web/app/api/health/route.ts`
+- **Status:** Installed `@codeframe/shared` + Tailwind v4, configured `postcss.config.mjs`, `globals.css`, `tsconfig.json` (`@/*`), and CORS headers in `next.config.js`, and created the starter `apps/web/app/api/health/route.ts`.
 
 ---
 
@@ -129,6 +129,12 @@
 
 ---
 
-## ⏸️ Ready for Next Task
+## ⏳ Active Round (Up Next — One Tiny Piece at a Time!)
 
-Waiting for your **"Next task"** approval to begin **Task 6 — Round 1** (`apps/web`: Next.js Backend API & Local JSON Storage)!
+### ⬜ Task 6 — Round 1: Server Setup, CORS & First `/api/health` Endpoint (`apps/web`)
+
+- [x] **Setup (AI):** Installed `@codeframe/shared` + Tailwind v4 (`tailwindcss`, `@tailwindcss/postcss`, `postcss`) in `apps/web`, added `postcss.config.mjs`, updated `globals.css` (`@import "tailwindcss";`) and `tsconfig.json` (`@/*` alias), and configured `next.config.js` (`transpilePackages` + `/api/*` CORS headers)
+- [x] **I Show (AI):** Created `apps/web/app/api/health/route.ts` with the `OPTIONS` CORS preflight handler and starter `GET()` function
+- [ ] **You Do (You):** Inside `GET()`, log `[CodeFrame API] GET /api/health` and return `NextResponse.json({ status: 'ok', service: 'codeframe-api', timestamp: new Date().toISOString() })`
+- [ ] **We Test:** Run `pnpm --filter web dev`, visit `http://localhost:3000/api/health` in your browser, and see live JSON + `[CodeFrame API]` in the terminal!
+- **💡 What you learned:** _(We will fill this in once Task 6 — Round 1 is ticked off!)_
