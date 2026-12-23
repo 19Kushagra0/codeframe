@@ -161,18 +161,13 @@ export default function Sidebar() {
     const trimmedNote = userNote.trim();
     const trimmedCode = manualCode.trim();
 
-
     let noteValue: string | null = null;
     if (trimmedNote) {
       noteValue = trimmedNote;
     }
 
-
-
     // Compact shortcut (same result):
     // const noteValue = trimmedNote || null;
-
-
 
     const newSnippet: SnippetDTO = {
       id: crypto.randomUUID(),
