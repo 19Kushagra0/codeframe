@@ -7,6 +7,9 @@ export async function OPTIONS() {
 
 export async function GET() {
   
+  return NextResponse.json{
+
+  }
   // [YOUR TURN] Log in the server terminal and return an OK JSON response:
   // 1. console.log('[CodeFrame API] GET /api/health');
   // 2. return NextResponse.json({
