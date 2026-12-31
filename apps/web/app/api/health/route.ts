@@ -5,17 +5,14 @@ export async function OPTIONS() {
   return new NextResponse(null, { status: 204 });
 }
 
+// Answer simple GET requests asking whether our Next.js backend is awake
 export async function GET() {
-  
-  return NextResponse.json{
+  console.log('[CodeFrame API] GET /api/health');
 
-  }
-  // [YOUR TURN] Log in the server terminal and return an OK JSON response:
-  // 1. console.log('[CodeFrame API] GET /api/health');
-  // 2. return NextResponse.json({
-  //      status: 'ok',
-  //      service: 'codeframe-api',
-  //      timestamp: new Date().toISOString(),
-  //    });
+  return NextResponse.json({
+    status: 'ok',
+    service: 'codeframe-api',
+    timestamp: new Date().toISOString(),
+  });
 }
   console.log("a");
