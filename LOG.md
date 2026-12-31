@@ -7,9 +7,9 @@
 ## 📍 Current Bookmark (Where We Are Right Now)
 
 - **Current Task:** Task 6 — Next.js Backend API, Local File Save & Mock AI (`apps/web`)
-- **Current Round:** **Task 6 — Round 1** (Waiting on **Your Turn**: return JSON + log in `GET()` inside `apps/web/app/api/health/route.ts`)
-- **Active Files:** `apps/web/next.config.js`, `apps/web/app/api/health/route.ts`
-- **Status:** Installed `@codeframe/shared` + Tailwind v4, configured `postcss.config.mjs`, `globals.css`, `tsconfig.json` (`@/*`), and CORS headers in `next.config.js`, and created the starter `apps/web/app/api/health/route.ts`.
+- **Current Round:** **Task 6 — Round 2** (Waiting on **Your Turn**: finish `saveSnippet()` inside `apps/web/lib/storage-adapter.ts` to write `.data/snippets.json`)
+- **Active Files:** `apps/web/lib/storage-adapter.ts`
+- **Status:** Round 1 passed live on `http://localhost:3000/api/health` (`GET /api/health` logged in `web#dev` and returned JSON with `new Date().toISOString()`)! "I Show" for Round 2 (`StorageAdapter` interface + `LocalJsonStorageAdapter.readSnippetsFile` & `listSnippets`) is ready.
 
 ---
 
@@ -129,12 +129,21 @@
 
 ---
 
-## ⏳ Active Round (Up Next — One Tiny Piece at a Time!)
-
-### ⬜ Task 6 — Round 1: Server Setup, CORS & First `/api/health` Endpoint (`apps/web`)
+### ✅ Task 6 — Round 1: Server Setup, CORS & First `/api/health` Endpoint (`apps/web`)
 
 - [x] **Setup (AI):** Installed `@codeframe/shared` + Tailwind v4 (`tailwindcss`, `@tailwindcss/postcss`, `postcss`) in `apps/web`, added `postcss.config.mjs`, updated `globals.css` (`@import "tailwindcss";`) and `tsconfig.json` (`@/*` alias), and configured `next.config.js` (`transpilePackages` + `/api/*` CORS headers)
 - [x] **I Show (AI):** Created `apps/web/app/api/health/route.ts` with the `OPTIONS` CORS preflight handler and starter `GET()` function
-- [ ] **You Do (You):** Inside `GET()`, log `[CodeFrame API] GET /api/health` and return `NextResponse.json({ status: 'ok', service: 'codeframe-api', timestamp: new Date().toISOString() })`
-- [ ] **We Test:** Run `pnpm --filter web dev`, visit `http://localhost:3000/api/health` in your browser, and see live JSON + `[CodeFrame API]` in the terminal!
-- **💡 What you learned:** _(We will fill this in once Task 6 — Round 1 is ticked off!)_
+- [x] **You Do (You):** Inside `GET()`, logged `[CodeFrame API] GET /api/health` in `web#dev` terminal and returned `NextResponse.json({ status: "ok", service: "codeframe-api", timestamp: new Date().toISOString() })`
+- [x] **We Test:** Opened `http://localhost:3000/api/health` in Chrome (`status: "ok"`) and watched `GET /api/health` log live in the `web#dev` server terminal!
+- **💡 What you learned:** Why `OPTIONS` is Chrome's silent permission knock (returning headers on a `204` envelope), why only the browser/extension initiates HTTP requests (never the backend server), why API `console.log` prints in the Node terminal (`web#dev`) only when the URL is requested, and why `new Date().toISOString()` gives a universal UTC timestamp while `Date()` without `new` returns plain local string text.
+
+---
+
+## ⏳ Active Round (Up Next — One Tiny Piece at a Time!)
+
+### ⬜ Task 6 — Round 2: Save & Read Real JSON Files (`apps/web/lib/storage-adapter.ts`)
+
+- [x] **I Show (AI):** Created `apps/web/lib/storage-adapter.ts` with the `StorageAdapter` contract, `readSnippetsFile()`, and `listSnippets(videoId?)`
+- [ ] **You Do (You):** Fill in `saveSnippet(snippet)` inside `LocalJsonStorageAdapter` to read existing cards, prepend the new card, create `.data`, write `snippets.json`, and log `[CodeFrame Storage]`
+- [ ] **We Test:** Run `pnpm --filter web check-types` (`0` errors), ready to hook into `/api/snippets` & `/api/extract`!
+- **💡 What you learned:** _(We will fill this in once Task 6 — Round 2 is ticked off!)_

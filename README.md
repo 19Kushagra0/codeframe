@@ -11,8 +11,8 @@
 ## 📍 Current Bookmark (See [LOG.md](./LOG.md) for Live Round Details)
 
 - **Active Task:** Task 6 — Next.js Backend API, Local File Save & Mock AI (`apps/web`)
-- **Current Round:** **Task 6, Round 1** (Web packages + Tailwind v4 + CORS setup & your first `/api/health` endpoint)
-- **Last Completed:** Task 5 (Timestamps, YouTube seeking, local `browser.storage.local` save/reload, and saved snippet cards with `<pre>` & clickable jump buttons)
+- **Current Round:** **Task 6, Round 2** (Saving snippets to a real `.data/snippets.json` file with `StorageAdapter`)
+- **Last Completed:** Task 6, Round 1 (Tailwind v4 + CORS setup + live `/api/health` route)
 
 ---
 
